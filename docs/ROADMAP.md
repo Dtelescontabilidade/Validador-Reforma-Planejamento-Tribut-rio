@@ -1,6 +1,6 @@
 # ROADMAP.md — Controle central do desenvolvimento
 
-Atualizado em 01/12/2026 · Software v0.1.1 · Revisão do documento: r3 · **Fase atual: 1 concluída → próxima: 2**
+Atualizado em 01/12/2026 · Software v0.1.1 · Revisão do documento: r4 · **Fase atual: 1 concluída → próxima: 2**
 
 > **Este documento é a referência permanente do desenvolvimento.** Ele é a fonte única de verdade sobre o que está feito, o que está em andamento, o que está bloqueado e o que vem a seguir. Em caso de conflito entre o ROADMAP e qualquer outra anotação, conversa ou documento, vale o ROADMAP — e o conflito deve ser corrigido aqui primeiro.
 
@@ -73,7 +73,7 @@ Escopo de fase, ordem das fases, caminho crítico, tecnologia principal, fontes 
 - [x] Worker Celery + Redis operacional (tarefa executada no teste ponta a ponta)
 - [x] 47 testes automatizados contra PostgreSQL real
 - [x] Documentos de controle: ROADMAP, ARCHITECTURE, DATABASE, INTEGRATIONS, TAX_RULES, TESTING, CHANGELOG, DEPLOYMENT
-- [x] Código versionado em Git local (v0.1.1)
+- [x] Código versionado em Git e publicado no GitHub (v0.1.1)
 
 ## 3. Lista de funcionalidades
 
@@ -81,7 +81,7 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 
 | ID | Funcionalidade | Fase | Estado |
 |---|---|---|---|
-| F-000 | Versionamento do código em repositório Git remoto | 1 | Em desenvolvimento (Git local criado; remoto pendente — B-01) |
+| F-000 | Versionamento do código em repositório Git remoto | 1 | Concluído (GitHub, 01/12/2026) |
 | F-001 | Autenticação, papéis e isolamento por organização | 1 | Concluído |
 | F-002 | Cadastro manual de empresa/estabelecimentos | 1 | Concluído |
 | F-003 | Validação de CNPJ alfanumérico | 1 | Pendente de validação externa (conferir especificação RFB) |
@@ -134,7 +134,7 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 ### Técnicos
 | Risco | Prob. | Impacto | Mitigação |
 |---|---|---|---|
-| Perda do código por ausência de repositório remoto (já ocorreu uma vez: Fase 1 remontada em 01/12/2026) | Média | Alto | Enviar o repositório Git a um remoto (B-01) e registrar o endereço em §10 |
+| Perda do código por ausência de repositório remoto (já ocorreu uma vez: Fase 1 remontada em 01/12/2026) | Baixa | Alto | Código no GitHub (§10); toda entrega termina com commit e push (§0.3) |
 | Variação de leiaute entre versões e períodos | Alta | Alto | Especificação de registro versionada + teste por versão + tabela oficial de versões |
 | Volume de EFD (milhões de linhas) | Alta | Médio | Leitura em fluxo, Polars, `COPY` em lote, particionamento |
 | Ausência de fonte oficial automatizável para opção do Simples pelo regime regular IBS/CBS | Alta | Alto | Classe `nao_confirmada` padrão; evidência documental; revisão quando a fonte existir |
@@ -168,7 +168,7 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 
 ## 6. Próximos passos (Fase 2)
 
-1. Enviar o repositório Git a um remoto (GitHub privado ou servidor do escritório) e registrar o endereço em §10 (B-01).
+1. Tornar o repositório do GitHub privado (B-08).
 2. Subir a stack localmente com `make up` e confirmar a construção das imagens Docker (F-009).
 3. Decidir sobre a antecipação da Fase 5 (DEC-002).
 4. Responder às dúvidas D-01 a D-09 (podem correr em paralelo; bloqueiam a Fase 5).
@@ -181,7 +181,8 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 
 | ID | Pendência | Bloqueia | Responsável | Aberta em | Situação |
 |---|---|---|---|---|---|
-| B-01 | Código sem repositório **remoto** | Continuidade entre sessões e máquinas | Usuário (criar repositório / conectar GitHub) | 01/12/2026 | Parcial — Git local criado na v0.1.1; falta o remoto |
+| B-01 | Código sem repositório **remoto** | Continuidade entre sessões e máquinas | Usuário (criar repositório / conectar GitHub) | 01/12/2026 | **Resolvida** em 01/12/2026 — código no GitHub (§10) |
+| B-08 | Repositório no GitHub com visibilidade pública | Sigilo do código e futuros arquivos de teste | Usuário (Settings → Change visibility → Private) | 01/12/2026 | Aberta |
 | B-02 | Dúvidas tributárias D-01 a D-09 (TAX_RULES §5) | F-042, F-043, Fase 5 | Especialista tributário | 01/12/2026 | Aberta |
 | B-03 | Escolha do provedor de dados de CNPJ | F-010, F-011 | Usuário | 01/12/2026 | Aberta |
 | B-04 | Fonte oficial para opção pelo regime regular de IBS/CBS no Simples | F-013 | Externa (RFB/CGSN) | 01/12/2026 | Aberta |
@@ -206,11 +207,12 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 | r1 | 01/12/2026 | Criação ao fim da Fase 1 |
 | r2 | 01/12/2026 | Formalizado como referência permanente: regras de uso (§0), bloqueios (§7), registro de decisões (§8), histórico (§9), localização dos artefatos (§10); incluída F-000 e risco de perda de código |
 | r3 | 01/12/2026 | Montagem do programa (v0.1.1): código remontado e versionado em Git local; 47 testes; F-000 em desenvolvimento; F-009 e B-07 (Docker) incluídos; DEC-005; regra 0.1.4 e 0.3.6 |
+| r4 | 01/12/2026 | Código publicado no GitHub: F-000 concluída, B-01 resolvida, B-08 (visibilidade pública) aberta, §10 com o endereço do repositório |
 
 ## 10. Localização dos artefatos
 
 | Artefato | Local | Situação |
 |---|---|---|
 | Documentos de controle | `docs/` no repositório **e** Projeto "Validador Planejamento Reforma & Planejamento Tributário", pasta `plataforma/` (espelho) | Ativo — o do repositório prevalece; o do Projeto é atualizado junto |
-| Código-fonte (backend, frontend, infraestrutura, testes) | Repositório Git `inteligencia-tributaria` — pacote `inteligencia-tributaria-v0.1.1.zip` entregue em 01/12/2026 (inclui o histórico Git) | Local; **remoto a definir** (B-01) |
+| Código-fonte (backend, frontend, infraestrutura, testes) | GitHub: https://github.com/Dtelescontabilidade/Validador-Reforma-Planejamento-Tribut-rio — ramo `main` | Ativo; cópia local do usuário em `Documentos\GitHub\Validador-Reforma-Planejamento-Tribut-rio` (GitHub Desktop) |
 | Arquivos SPED de teste anonimizados | A definir (nunca no repositório público) | Pendente (B-05) |

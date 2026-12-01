@@ -17,7 +17,7 @@ O código da Fase 1 não estava disponível em repositório; foi remontado integ
 - Lint com limite de 120 colunas; migração gerada automaticamente dispensada do limite.
 
 ### Documentação
-- `ROADMAP.md` (r3): B-01 parcialmente resolvido (código versionado localmente; repositório remoto ainda pendente); F-000 em andamento.
+- `ROADMAP.md` (r3/r4): código publicado no GitHub (Dtelescontabilidade/Validador-Reforma-Planejamento-Tribut-rio); F-000 concluída; B-01 resolvida; B-08 aberta (repositório público).
 
 ## [0.1.0] — 2026-12-01 — Fase 1: Arquitetura
 
