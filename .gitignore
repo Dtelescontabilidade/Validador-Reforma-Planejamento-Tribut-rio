@@ -1,0 +1,26 @@
+# segredos
+.env
+*.env
+!.env.example
+
+# arquivos de clientes e originais importados — nunca versionar
+storage/*
+!storage/.gitkeep
+dados_reais/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+
+# node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# sistema
+.DS_Store

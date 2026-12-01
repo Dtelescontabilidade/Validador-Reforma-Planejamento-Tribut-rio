@@ -1,0 +1,59 @@
+name: inteligencia-tributaria
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tributario}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: ${POSTGRES_DB:-tributario}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tributario}"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  api:
+    build: ./backend
+    env_file: .env
+    environment:
+      STORAGE_DIR: /data/storage
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    volumes:
+      - storage:/data/storage
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  worker:
+    build: ./backend
+    env_file: .env
+    environment:
+      STORAGE_DIR: /data/storage
+    command: celery -A app.workers.celery_app worker -l info --concurrency 2
+    volumes:
+      - storage:/data/storage
+    depends_on: [api, redis]
+
+  web:
+    image: node:20-alpine
+    working_dir: /app
+    environment:
+      VITE_API_PROXY: http://api:8000
+    command: sh -c "npm ci && npm run dev"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports: ["5173:5173"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  storage:
