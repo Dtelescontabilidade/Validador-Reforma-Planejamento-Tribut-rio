@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inteligência Tributária</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: boletim técnico sóbrio — precisão de escritório contábil, nada decorativo.
+   IDEA: um livro de escrituração fiscal: cabeçalho de boletim, colunas pautadas, carimbos de conferência.
+   PICTURE: o próprio painel — números grandes pautados e a régua de arquivos por tipo.
+   COLOUR and TYPE: branco, tinta #14161a, petróleo #0b5d63, cinza de pauta; Libre Caslon nos títulos, Inter no resto.
+   LAYOUT: cabeçalho com navegação; conteúdo até 1240px; tabelas pautadas que empilham no celular. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mut:light-dark(#5b6470,#93a3a6);
+--rule:light-dark(#e2e5e9,#22302f);--soft:light-dark(#f4f6f7,#111c1e);--acc:light-dark(#0b5d63,#5fc0c4);--accbg:light-dark(#e6f1f1,#12292b);
+--warn:light-dark(#8a5a00,#e0b15a);--warnbg:light-dark(#fbf3e2,#2a2212);--err:light-dark(#a32626,#f08c8c);--errbg:light-dark(#fbeaea,#2c1515);--ok:light-dark(#22663f,#7fcf9c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--rule)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.marca{font-weight:600;letter-spacing:.01em}.marca small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{color:var(--acc);background:var(--accbg)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{padding-block:clamp(24px,4vw,48px)}
+.lede{color:var(--mut);margin:0 0 28px;max-width:70ch}
+.aviso{border:1px solid var(--rule);background:var(--soft);border-radius:10px;padding:12px 16px;margin-bottom:24px;font-size:14px}
+.aviso.err{background:var(--errbg);border-color:transparent;color:var(--err)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));column-gap:18px;gap:0;border-top:2px solid var(--ink)}
+.met{padding:18px 0;border-bottom:1px solid var(--rule)}
+.met .num{font-size:clamp(34px,4.5vw,48px);line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.met .lab{font-size:14px;color:var(--mut)}
+.met.futura .num{font:500 14px/1.4 Inter,sans-serif;color:var(--mut);margin-top:10px}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;margin-top:40px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.barra{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.barra .t{height:12px;background:var(--soft);border-radius:2px;overflow:hidden}.barra .t i{display:block;height:100%;background:var(--acc)}
+.barra b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.card{border:1px solid var(--rule);border-radius:12px;padding:20px;margin-bottom:28px}
+form.linha{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1.4fr) 5em auto;gap:10px;align-items:end}
+@media(max-width:860px){form.linha{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.linha .larga{grid-column:1/-1}}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:44px}
+button{font:500 15px Inter,sans-serif;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#0d1416)}
+button.sec{background:transparent;color:var(--acc)}button.perigo{border-color:var(--err);color:var(--err);background:transparent}
+button:disabled{opacity:.55;cursor:default}
+.drop{border:2px dashed var(--rule);border-radius:12px;padding:28px;text-align:center;transition:border-color .15s,background .15s}
+.drop.on{border-color:var(--acc);background:var(--accbg)}
+.drop p{margin:6px 0;color:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px}.ctl>div{flex:1 1 260px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:13px;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top;overflow-wrap:anywhere}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.tag.ok{background:var(--accbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.err{background:var(--errbg);color:var(--err)}.tag.neu{background:var(--soft);color:var(--mut)}
+details summary{cursor:pointer;color:var(--acc);font-size:13px;margin-top:6px}
+details ul{margin:8px 0 0;padding-left:18px;font-size:13px}
+.prog{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+.lista-imp{margin-top:16px}.lista-imp>div{padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.vazio{padding:28px 0;color:var(--mut);text-align:center}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acoes button{min-height:36px;padding:6px 12px;font-size:13px}
+footer{border-top:1px solid var(--rule);padding-block:18px;color:var(--mut);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.barra{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.5em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="marca">Inteligência Tributária<small>Versão navegador · v0.1.1 · Fase 1</small></div>
+  <nav><a href="#painel" data-v="painel">Painel</a><a href="#empresas" data-v="empresas">Empresas</a><a href="#arquivos" data-v="arquivos">Arquivos</a></nav>
+</div></header>
+<main class="wrap">
+  <div id="estado" class="aviso">Conectando ao armazenamento…</div>
+
+  <section id="v-painel" hidden>
+    <h1 id="titulo-painel">Painel</h1>
+    <p class="lede">Indicadores calculados apenas a partir dos arquivos efetivamente importados. O que depende de fases futuras aparece como tal — nunca como zero.</p>
+    <div class="grid" id="metricas"></div>
+    <div class="cols">
+      <div><h2>Arquivos por tipo</h2><div id="por-tipo"></div></div>
+      <div><h2>Últimas importações</h2><div id="ultimas"></div></div>
+    </div>
+  </section>
+
+  <section id="v-empresas" hidden>
+    <h1>Empresas</h1>
+    <p class="lede">Cadastro manual, com CNPJ numérico ou alfanumérico. Dados cadastrais ficam como “não confirmados” até a consulta em fonte oficial (Fase 2).</p>
+    <div class="card">
+      <form class="linha" id="f-empresa" novalidate>
+        <div class="larga"><label for="e-razao">Razão social</label><input id="e-razao" required maxlength="300" autocomplete="off"></div>
+        <div><label for="e-fant">Nome fantasia</label><input id="e-fant" maxlength="300" autocomplete="off"></div>
+        <div><label for="e-cnpj">CNPJ</label><input id="e-cnpj" required inputmode="text" autocomplete="off" placeholder="00.000.000/0001-00"></div>
+        <div><label for="e-uf">UF</label><input id="e-uf" maxlength="2" autocomplete="off"></div>
+        <div><button type="submit" id="b-empresa">Cadastrar</button></div>
+      </form>
+      <div id="msg-empresa" class="mut" role="status" style="margin-top:10px"></div>
+    </div>
+    <table class="stack"><thead><tr><th>Empresa</th><th>Raiz CNPJ</th><th>Estabelecimentos</th><th>Arquivos</th><th></th></tr></thead><tbody id="t-empresas"></tbody></table>
+  </section>
+
+  <section id="v-arquivos" hidden>
+    <h1>Arquivos</h1>
+    <p class="lede">SPED Fiscal, SPED Contribuições, ECD e ECF. O arquivo é lido no seu navegador e <b>não sai do seu computador</b>: só os dados de identificação e as pendências são guardados.</p>
+    <div class="card">
+      <div class="drop" id="drop">
+        <p><b>Arraste os arquivos .txt aqui</b></p><p>ou</p>
+        <button type="button" class="sec" id="b-escolher">Escolher arquivos</button>
+        <input type="file" id="i-arq" multiple accept=".txt,text/plain" hidden>
+      </div>
+      <div class="ctl"><div><label for="s-emp">Vincular a</label><select id="s-emp"><option value="">Empresa do CNPJ do arquivo (automático)</option></select></div></div>
+      <div class="lista-imp" id="imp"></div>
+    </div>
+    <div class="ctl" style="margin:0 0 12px"><div><label for="filtro">Mostrar</label><select id="filtro"><option value="">Todas as empresas</option></select></div></div>
+    <table class="stack"><thead><tr><th>Arquivo</th><th>Tipo</th><th>CNPJ</th><th>Período</th><th>Situação</th></tr></thead><tbody id="t-arquivos"></tbody></table>
+  </section>
+</main>
+<footer><div class="wrap">Sistema principal (código e documentação): github.com/Dtelescontabilidade/Validador-Reforma-Planejamento-Tribut-rio · Cálculos tributários só por regras validadas — nada aqui é crédito reconhecido.</div></footer>
+
+<script>
+/*SHA256*/
+</script>
+<script>
+/*NUCLEO*/
+</script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const TIPO = { efd_icms_ipi: "EFD ICMS/IPI", efd_contribuicoes: "EFD-Contribuições", ecd: "ECD", ecf: "ECF", desconhecido: "Não identificado" };
+const STATUS = { identificado: ["Identificado", "ok"], com_pendencias: ["Com pendências", "warn"], erro: ["Não identificado", "err"] };
+const FUTURAS = [["Diagnósticos concluídos", 4], ["Oportunidades tributárias", 4], ["Créditos potenciais de estoque", 5], ["Alertas legislativos", 6], ["Economia tributária estimada", 8], ["Planejamentos em andamento", 8]];
+const dataBR = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : "—");
+const quando = (iso) => { try { return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }); } catch { return iso || ""; } };
+const mb = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+let db = null, empresas = [], arquivos = [], carregou = { e: false, a: false };
+
+function estado(msg, erro = false) { const el = $("#estado"); el.hidden = !msg; el.textContent = msg || ""; el.className = "aviso" + (erro ? " err" : ""); }
+function erroDb(e) {
+  const c = e && e.code;
+  if (c === "quota_exceeded") return "O espaço de armazenamento desta página está cheio. Remova registros antigos de arquivos.";
+  if (c === "invalid_argument") return "Você não tem permissão para gravar nesta página (somente o dono e editores).";
+  if (c === "resource_exhausted") return "Muitas operações seguidas. Aguarde alguns segundos e tente de novo.";
+  return "Não foi possível gravar agora. Tente novamente em instantes.";
+}
+
+/* ---------- navegação ---------- */
+function rota() {
+  const v = ["painel", "empresas", "arquivos"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "painel";
+  for (const s of ["painel", "empresas", "arquivos"]) $("#v-" + s).hidden = s !== v;
+  document.querySelectorAll("nav a").forEach((a) => (a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+}
+addEventListener("hashchange", rota); rota();
+
+/* ---------- regras derivadas ---------- */
+const empresaDe = (cnpj) => (cnpj ? empresas.find((e) => e.raiz === cnpj.slice(0, 8)) : null);
+function vigentes() { // escrituração vigente: o arquivo mais recente do mesmo tipo/CNPJ/período
+  const m = new Map();
+  for (const a of arquivos) {
+    if (!a.cnpj || !a.data_inicial || !a.data_final || a.tipo === "desconhecido") continue;
+    const k = [a.tipo, a.cnpj, a.data_inicial, a.data_final].join("|");
+    if (!m.has(k) || m.get(k).importado_em < a.importado_em) m.set(k, a);
+  }
+  return new Set([...m.values()].map((a) => a.sha256));
+}
+
+/* ---------- render ---------- */
+function render() {
+  const pend = arquivos.filter((a) => a.status === "com_pendencias").length;
+  const proc = arquivos.filter((a) => a.status !== "erro").length;
+  $("#titulo-painel").textContent = arquivos.length
+    ? `${arquivos.length} arquivo${arquivos.length > 1 ? "s" : ""} de ${empresas.length} empresa${empresas.length === 1 ? "" : "s"} · ${pend ? pend + " com pendências" : "nenhuma pendência"}`
+    : "Painel";
+  const reais = [["Empresas cadastradas", empresas.length], ["Arquivos importados", arquivos.length], ["Processamentos realizados", proc], ["Arquivos com pendências", pend]];
+  $("#metricas").innerHTML = reais.map(([l, v]) => `<div class="met"><div class="lab">${l}</div><div class="num">${v}</div></div>`).join("")
+    + FUTURAS.map(([l, f]) => `<div class="met futura"><div class="lab">${l}</div><div class="num">Disponível a partir da Fase ${f}</div></div>`).join("");
+  const cont = {}; for (const a of arquivos) cont[a.tipo] = (cont[a.tipo] || 0) + 1;
+  const mx = Math.max(1, ...Object.values(cont));
+  $("#por-tipo").innerHTML = Object.keys(cont).length
+    ? Object.entries(cont).sort((x, y) => y[1] - x[1]).map(([t, n]) => `<div class="barra"><span>${esc(TIPO[t] || t)}</span><span class="t"><i style="width:${(n / mx) * 100}%"></i></span><b>${n}</b></div>`).join("")
+    : `<div class="vazio">Nenhum arquivo importado ainda. <a href="#arquivos">Importar</a></div>`;
+  $("#ultimas").innerHTML = arquivos.length
+    ? arquivos.slice(0, 6).map((a) => { const [r, c] = STATUS[a.status] || ["—", "neu"]; return `<div class="barra" style="grid-template-columns:minmax(0,1fr) auto"><span style="overflow-wrap:anywhere"><b style="text-align:left;font-weight:500">${esc(a.nome_original)}</b><br><span class="mut">${esc(TIPO[a.tipo] || a.tipo)} · ${quando(a.importado_em)}</span></span><span class="tag ${c}">${r}</span></div>`; }).join("")
+    : `<div class="vazio">—</div>`;
+
+  // empresas
+  const opts = empresas.map((e) => `<option value="${esc(e.raiz)}">${esc(e.razao_social)}</option>`).join("");
+  for (const [sel, primeira] of [["#s-emp", "Empresa do CNPJ do arquivo (automático)"], ["#filtro", "Todas as empresas"]]) {
+    const v = $(sel).value; $(sel).innerHTML = `<option value="">${primeira}</option>` + opts; $(sel).value = empresas.some((e) => e.raiz === v) ? v : "";
+  }
+  $("#t-empresas").innerHTML = empresas.length ? empresas.map((e) => {
+    const arqs = arquivos.filter((a) => a.cnpj && a.cnpj.startsWith(e.raiz));
+    const porTipo = {}; for (const a of arqs) porTipo[a.tipo] = (porTipo[a.tipo] || 0) + 1;
+    return `<tr><td><b style="font-weight:500">${esc(e.razao_social)}</b>${e.nome_fantasia ? `<br><span class="mut">${esc(e.nome_fantasia)}</span>` : ""}<br><span class="tag neu" title="Cadastro sem consulta a fonte oficial">${e.fonte === "arquivo_sped" ? "Do arquivo SPED" : "Manual"} · não confirmado</span></td>
+      <td class="mono">${esc(Nucleo.formatarCnpj(e.raiz))}</td>
+      <td>${(e.estabelecimentos || []).map((s) => `<div class="mono">${esc(Nucleo.formatarCnpj(s.cnpj))} ${s.matriz ? "matriz" : "filial"} ${esc(s.uf || "")}</div>`).join("")}
+        <form class="acoes f-est" data-raiz="${esc(e.raiz)}" novalidate><input aria-label="CNPJ do novo estabelecimento" placeholder="CNPJ da filial" style="max-width:220px;min-height:36px;padding:6px 10px;font-size:14px"><button type="submit" class="sec">Adicionar</button></form></td>
+      <td>${arqs.length ? Object.entries(porTipo).map(([t, n]) => `<div>${esc(TIPO[t] || t)}: ${n}</div>`).join("") : '<span class="mut">nenhum</span>'}</td>
+      <td><div class="acoes"><button type="button" class="perigo b-rem-emp" data-raiz="${esc(e.raiz)}">Remover</button></div></td></tr>`;
+  }).join("") : `<tr><td colspan="5" class="vazio">Nenhuma empresa cadastrada.</td></tr>`;
+
+  // arquivos
+  const vig = vigentes(), f = $("#filtro").value;
+  const lista = arquivos.filter((a) => !f || (a.cnpj && a.cnpj.startsWith(f)));
+  $("#t-arquivos").innerHTML = lista.length ? lista.map((a) => {
+    const [r, c] = STATUS[a.status] || ["—", "neu"], emp = empresaDe(a.cnpj);
+    const sit = a.tipo !== "desconhecido" && a.cnpj ? (vig.has(a.sha256) ? `<span class="tag ok">vigente</span>` : `<span class="tag neu">substituída</span>`) : "";
+    const pend = (a.pendencias || []).length ? `<details><summary>${a.pendencias.length} pendência(s)</summary><ul>${a.pendencias.map((p) => `<li><span class="mono">${esc(p.codigo)}</span> — ${esc(p.mensagem)}${p.linha ? ` (linha ${esc(p.linha)})` : ""}</li>`).join("")}</ul></details>` : "";
+    const semEmp = a.cnpj && !emp ? `<div class="acoes"><button type="button" class="sec b-cad-arq" data-sha="${esc(a.sha256)}">Cadastrar empresa deste arquivo</button></div>` : "";
+    return `<tr><td><b style="font-weight:500">${esc(a.nome_original)}</b><br><span class="mut">${esc(a.total_linhas)} linhas · ${mb(a.tamanho_bytes || 0)} · ${quando(a.importado_em)}</span><br><span class="mono mut" title="SHA-256">${esc(String(a.sha256).slice(0, 16))}…</span></td>
+      <td>${esc(TIPO[a.tipo] || a.tipo)}${a.versao_leiaute ? `<br><span class="mut">leiaute ${esc(a.versao_leiaute)}${a.finalidade ? " · " + esc(a.finalidade) : ""}</span>` : ""}</td>
+      <td><span class="mono">${esc(Nucleo.formatarCnpj(a.cnpj))}</span>${emp ? `<br><span class="mut">${esc(emp.razao_social)}</span>` : a.nome ? `<br><span class="mut">${esc(a.nome)}</span>` : ""}${semEmp}</td>
+      <td style="white-space:nowrap">${dataBR(a.data_inicial)} a ${dataBR(a.data_final)}</td>
+      <td><span class="tag ${c}">${r}</span> ${sit}${pend}<div class="acoes"><button type="button" class="perigo b-rem-arq" data-sha="${esc(a.sha256)}">Remover registro</button></div></td></tr>`;
+  }).join("") : `<tr><td colspan="5" class="vazio">${arquivos.length ? "Nenhum arquivo desta empresa." : "Nenhum arquivo importado."}</td></tr>`;
+}
+
+/* ---------- gravação ---------- */
+async function salvarEmpresa(dados) {
+  if (empresas.some((e) => e.raiz === dados.raiz)) throw new Error("Já existe empresa com esta raiz de CNPJ.");
+  await db.doc("empresas/" + dados.raiz).set(dados);
+}
+$("#f-empresa").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const msg = $("#msg-empresa"), razao = $("#e-razao").value.trim(), uf = $("#e-uf").value.trim().toUpperCase();
+  let cnpj;
+  try { cnpj = Nucleo.validarCnpj($("#e-cnpj").value); } catch (e) { msg.textContent = "CNPJ inválido: " + e.message; return; }
+  if (razao.length < 2) { msg.textContent = "Informe a razão social."; return; }
+  if (uf && !/^[A-Z]{2}$/.test(uf)) { msg.textContent = "UF deve ter duas letras."; return; }
+  $("#b-empresa").disabled = true;
+  try {
+    await salvarEmpresa({ raiz: cnpj.slice(0, 8), razao_social: razao, nome_fantasia: $("#e-fant").value.trim() || null, fonte: "manual", confianca: "nao_confirmado", criado_em: new Date().toISOString(), estabelecimentos: [{ cnpj, uf: uf || null, matriz: cnpj.slice(8, 12) === "0001" }] });
+    $("#f-empresa").reset(); msg.textContent = "Empresa cadastrada.";
+  } catch (e) { msg.textContent = e.message && !e.code ? e.message : erroDb(e); }
+  $("#b-empresa").disabled = false;
+});
+document.addEventListener("submit", async (ev) => {
+  const f = ev.target.closest(".f-est"); if (!f) return; ev.preventDefault();
+  const e = empresas.find((x) => x.raiz === f.dataset.raiz), inp = f.querySelector("input"), btn = f.querySelector("button");
+  let cnpj; try { cnpj = Nucleo.validarCnpj(inp.value); } catch (err) { inp.setCustomValidity(err.message); inp.reportValidity(); inp.setCustomValidity(""); return; }
+  if (cnpj.slice(0, 8) !== e.raiz) { inp.setCustomValidity("CNPJ não pertence à raiz desta empresa"); inp.reportValidity(); inp.setCustomValidity(""); return; }
+  if ((e.estabelecimentos || []).some((s) => s.cnpj === cnpj)) { inp.value = ""; return; }
+  btn.disabled = true;
+  try { await db.doc("empresas/" + e.raiz).update({ estabelecimentos: [...(e.estabelecimentos || []), { cnpj, uf: null, matriz: cnpj.slice(8, 12) === "0001" }] }); }
+  catch (err) { estado(erroDb(err), true); }
+  btn.disabled = false;
+});
+function confirmar2(btn, acao) { // dois cliques: o primeiro arma, o segundo executa
+  if (btn.dataset.armado) return acao();
+  btn.dataset.armado = "1"; const t = btn.textContent; btn.textContent = "Confirmar";
+  setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armado; btn.textContent = t; } }, 4000);
+}
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.classList.contains("b-rem-emp")) confirmar2(b, async () => { b.disabled = true; try { await db.doc("empresas/" + b.dataset.raiz).delete(); } catch (e) { estado(erroDb(e), true); } });
+  if (b.classList.contains("b-rem-arq")) confirmar2(b, async () => { b.disabled = true; try { await db.doc("arquivos/" + b.dataset.sha).delete(); } catch (e) { estado(erroDb(e), true); } });
+  if (b.classList.contains("b-cad-arq")) {
+    const a = arquivos.find((x) => x.sha256 === b.dataset.sha); if (!a) return; b.disabled = true;
+    try { await salvarEmpresa({ raiz: a.cnpj.slice(0, 8), razao_social: a.nome || "Empresa " + a.cnpj.slice(0, 8), nome_fantasia: null, fonte: "arquivo_sped", confianca: "nao_confirmado", criado_em: new Date().toISOString(), estabelecimentos: [{ cnpj: a.cnpj, uf: a.uf || null, matriz: a.cnpj.slice(8, 12) === "0001" }] }); }
+    catch (e) { estado(e.code ? erroDb(e) : e.message, true); b.disabled = false; }
+  }
+  if (b.id === "b-escolher") $("#i-arq").click();
+});
+
+/* ---------- importação ---------- */
+async function importar(arquivo) {
+  const box = document.createElement("div");
+  box.innerHTML = `<div><b style="font-weight:500"></b> <span class="mut"></span></div><div class="prog"><i></i></div>`;
+  box.querySelector("b").textContent = arquivo.name;
+  const info = box.querySelector(".mut"), barra = box.querySelector("i");
+  $("#imp").prepend(box);
+  const fim = (txt, cls) => { box.querySelector(".prog").remove(); info.innerHTML = `<span class="tag ${cls}">${esc(txt)}</span>`; };
+  try {
+    const h = Sha256.criar(), det = Nucleo.criarDetector(), leitor = arquivo.stream().getReader();
+    let lidos = 0, ultimo = 0;
+    for (;;) {
+      const { done, value } = await leitor.read(); if (done) break;
+      h.atualizar(value); det.adicionar(value); lidos += value.length;
+      if (lidos - ultimo > 4 * 1048576 || lidos === arquivo.size) { ultimo = lidos; barra.style.width = `${(lidos / Math.max(1, arquivo.size)) * 100}%`; info.textContent = `lendo ${mb(lidos)} de ${mb(arquivo.size)}`; await new Promise((r) => setTimeout(r)); }
+    }
+    const r = det.finalizar(), sha = h.hex();
+    const ja = await db.doc("arquivos/" + sha).get();
+    if (ja.exists) return fim(`Já importado em ${quando(ja.data().importado_em)} — ignorado`, "neu");
+    const alvo = $("#s-emp").value;
+    if (alvo && r.cnpj && r.cnpj.slice(0, 8) !== alvo) return fim(`CNPJ do arquivo (${Nucleo.formatarCnpj(r.cnpj)}) não pertence à empresa escolhida — não importado`, "err");
+    const status = r.tipo === "desconhecido" ? "erro" : r.pendencias.length ? "com_pendencias" : "identificado";
+    await db.doc("arquivos/" + sha).set({ ...r, sha256: sha, nome_original: arquivo.name.slice(0, 300), status, importado_em: new Date().toISOString(), versao_detector: "0.1.1" });
+    const [rot, cls] = STATUS[status];
+    fim(`${rot}${r.pendencias.length ? ` · ${r.pendencias.length} pendência(s)` : ""}${r.tipo !== "desconhecido" ? " · " + TIPO[r.tipo] : ""}`, cls);
+  } catch (e) { fim(e && e.code ? erroDb(e) : "Falha ao ler o arquivo: " + (e && e.message ? e.message : e), "err"); }
+}
+async function importarLista(files) {
+  if (!db) { estado("O armazenamento não está disponível nesta visualização. Abra a página pelo claude.ai, com sua conta.", true); return; }
+  for (const f of files) await importar(f); // um de cada vez: arquivos grandes não disputam memória
+}
+$("#i-arq").addEventListener("change", (e) => { importarLista([...e.target.files]); e.target.value = ""; });
+const drop = $("#drop");
+["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("on"); }));
+["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("on"); }));
+drop.addEventListener("drop", (e) => importarLista([...e.dataTransfer.files]));
+$("#filtro").addEventListener("change", render);
+
+/* ---------- conexão ---------- */
+render();
+(async () => {
+  for (let i = 0; i < 50 && !(window.claude && window.claude.use); i++) await new Promise((r) => setTimeout(r, 100));
+  try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch { db = null; }
+  if (!db) { estado("O armazenamento não está disponível nesta visualização. Abra a página pelo claude.ai, com sua conta, para cadastrar e importar.", true); return; }
+  const timer = setTimeout(() => estado("Os dados ainda não carregaram. Verifique a conexão; a página continua tentando."), 10000);
+  const pronto = () => { if (carregou.e && carregou.a) { clearTimeout(timer); estado(""); } };
+  const falha = (e) => { clearTimeout(timer); estado(e && e.code === "revoked" ? "Acesso a esta página foi alterado. Recarregue." : "Não foi possível carregar os dados.", true); };
+  db.collection("empresas").orderBy("razao_social").onSnapshot((s) => { empresas = s.docs.map((d) => d.data()); if (!s.metadata.fromCache) carregou.e = true; pronto(); render(); }, falha);
+  db.collection("arquivos").orderBy("importado_em", "desc").limit(1000).onSnapshot((s) => { arquivos = s.docs.map((d) => d.data()); if (!s.metadata.fromCache) carregou.a = true; pronto(); render(); }, falha);
+})();
+}
+</script>
+</body>
+</html>

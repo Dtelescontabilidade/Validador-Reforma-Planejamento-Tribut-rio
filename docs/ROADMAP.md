@@ -1,6 +1,6 @@
 # ROADMAP.md — Controle central do desenvolvimento
 
-Atualizado em 01/12/2026 · Software v0.1.1 · Revisão do documento: r4 · **Fase atual: 1 concluída → próxima: 2**
+Atualizado em 01/12/2026 · Software v0.1.1 · Revisão do documento: r5 · **Fase atual: 1 concluída → próxima: 2**
 
 > **Este documento é a referência permanente do desenvolvimento.** Ele é a fonte única de verdade sobre o que está feito, o que está em andamento, o que está bloqueado e o que vem a seguir. Em caso de conflito entre o ROADMAP e qualquer outra anotação, conversa ou documento, vale o ROADMAP — e o conflito deve ser corrigido aqui primeiro.
 
@@ -37,6 +37,8 @@ Atualizado em 01/12/2026 · Software v0.1.1 · Revisão do documento: r4 · **Fa
 | Pendente de validação externa | Depende de fonte oficial, norma ou resposta de especialista | Referência a D-xx ou à fonte faltante |
 
 Uma funcionalidade de cálculo tributário **nunca** passa a `Concluído` sem passar por `Validado`.
+
+Toda regra implementada no backend que também exista na versão navegador (`web/`) só é considerada concluída quando as duas versões passam no mesmo teste de comparação.
 
 ### 0.5. O que não muda sem registro em §8
 Escopo de fase, ordem das fases, caminho crítico, tecnologia principal, fontes de dados oficiais e qualquer premissa tributária.
@@ -90,7 +92,8 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 | F-006 | Conferência estrutural 9900/9999 | 1 | Concluído |
 | F-007 | Trilha de auditoria | 1 | Concluído (base) |
 | F-008 | Painel resumo | 1 | Concluído |
-| F-009 | Implantação via Docker Compose | 1 | Em testes (arquivo validado; imagens a construir na primeira execução local) |
+| F-009 | Implantação via Docker Compose | 1 | Em testes (falhou na primeira tentativa do usuário em 01/12/2026; erro a diagnosticar — B-07) |
+| F-015 | Versão navegador (página no claude.ai): empresas, importação/conferência de SPED, painel | 1 | Concluído (`web/`; detector JS idêntico ao Python em 15 casos) |
 | F-010 | Carga dos Dados Abertos do CNPJ | 2 | Não iniciado |
 | F-011 | Consulta de CNPJ via provedor contratado (opcional) | 2 | Não iniciado |
 | F-012 | Situação no Simples / MEI de participantes | 2 | Não iniciado |
@@ -188,7 +191,7 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 | B-04 | Fonte oficial para opção pelo regime regular de IBS/CBS no Simples | F-013 | Externa (RFB/CGSN) | 01/12/2026 | Aberta |
 | B-05 | Arquivos SPED reais anonimizados para testes | Critério de aceite da Fase 3 | Usuário | 01/12/2026 | Aberta |
 | B-06 | Conferência da especificação oficial do CNPJ alfanumérico | F-003 | Desenvolvimento | 01/12/2026 | Aberta |
-| B-07 | Construção das imagens Docker não verificada | F-009 | Usuário (primeira execução local) | 01/12/2026 | Aberta |
+| B-07 | Docker não funcionou no computador do usuário | F-009 | Desenvolvimento (precisa da mensagem de erro) | 01/12/2026 | Aberta — contornada pela versão navegador (DEC-006) |
 
 ## 8. Registro de decisões
 
@@ -199,6 +202,7 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 | DEC-003 | 01/12/2026 | Stack: Python/FastAPI, PostgreSQL, Celery/Redis, React/TypeScript/Tailwind (conforme prompt mestre §20) | Fase 1 | Aprovada |
 | DEC-004 | 01/12/2026 | Cálculos tributários apenas por motores determinísticos; IA só interpreta e apresenta | Prompt mestre §15 e §22 | Aprovada |
 | DEC-005 | 01/12/2026 | Remontar o código da Fase 1 a partir da documentação (código anterior indisponível) e versionar em Git | Usuário ("execute a montagem do programa") | Executada (v0.1.1) |
+| DEC-006 | 01/12/2026 | Uso diário pelo navegador via página no claude.ai, sem instalação; o backend Python continua sendo o sistema principal e a referência dos motores. Lógica portada para JS deve ficar idêntica ao Python, com teste de comparação | Usuário ("Versão no Claude") | Aprovada |
 
 ## 9. Histórico de revisões deste documento
 
@@ -208,6 +212,7 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 | r2 | 01/12/2026 | Formalizado como referência permanente: regras de uso (§0), bloqueios (§7), registro de decisões (§8), histórico (§9), localização dos artefatos (§10); incluída F-000 e risco de perda de código |
 | r3 | 01/12/2026 | Montagem do programa (v0.1.1): código remontado e versionado em Git local; 47 testes; F-000 em desenvolvimento; F-009 e B-07 (Docker) incluídos; DEC-005; regra 0.1.4 e 0.3.6 |
 | r4 | 01/12/2026 | Código publicado no GitHub: F-000 concluída, B-01 resolvida, B-08 (visibilidade pública) aberta, §10 com o endereço do repositório |
+| r5 | 01/12/2026 | Versão navegador publicada (F-015, DEC-006); B-07 atualizada (Docker falhou no computador do usuário) |
 
 ## 10. Localização dos artefatos
 
@@ -215,4 +220,5 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 |---|---|---|
 | Documentos de controle | `docs/` no repositório **e** Projeto "Validador Planejamento Reforma & Planejamento Tributário", pasta `plataforma/` (espelho) | Ativo — o do repositório prevalece; o do Projeto é atualizado junto |
 | Código-fonte (backend, frontend, infraestrutura, testes) | GitHub: https://github.com/Dtelescontabilidade/Validador-Reforma-Planejamento-Tribut-rio — ramo `main` | Ativo; cópia local do usuário em `Documentos\GitHub\Validador-Reforma-Planejamento-Tribut-rio` (GitHub Desktop) |
+| Versão navegador (uso diário) | https://claude.ai/artifact/QWtVY21YxJygfYiwwsbGHm — fonte em `web/` | Ativa; privada ao dono |
 | Arquivos SPED de teste anonimizados | A definir (nunca no repositório público) | Pendente (B-05) |

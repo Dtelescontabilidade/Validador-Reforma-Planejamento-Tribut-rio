@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/) · versionamento semântico.
 
+## [Não lançado]
+
+### Adicionado
+- Versão navegador em `web/` (página no claude.ai, privada): cadastro de empresas, importação e conferência estrutural de SPED, painel. Detector e validação de CNPJ portados para JS, idênticos ao Python em 15 casos; SHA-256 incremental em JS puro.
+
 ## [0.1.1] — 2026-12-01 — Montagem do programa
 
 O código da Fase 1 não estava disponível em repositório; foi remontado integralmente a partir de ARCHITECTURE.md e DATABASE.md, e versionado em Git.
