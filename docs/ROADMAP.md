@@ -1,6 +1,6 @@
 # ROADMAP.md — Controle central do desenvolvimento
 
-Atualizado em 01/12/2026 · Software v0.1.1 · Revisão do documento: r5 · **Fase atual: 1 concluída → próxima: 2**
+Atualizado em 01/12/2026 · Software v0.2.0 · Revisão do documento: r6 · **Fase atual: 1 concluída · 7 e 8 antecipadas em parte (comércio, 2026, só lei firme) → próxima: 2**
 
 > **Este documento é a referência permanente do desenvolvimento.** Ele é a fonte única de verdade sobre o que está feito, o que está em andamento, o que está bloqueado e o que vem a seguir. Em caso de conflito entre o ROADMAP e qualquer outra anotação, conversa ou documento, vale o ROADMAP — e o conflito deve ser corrigido aqui primeiro.
 
@@ -53,8 +53,8 @@ Escopo de fase, ordem das fases, caminho crítico, tecnologia principal, fontes 
 | 4 | Inteligência fiscal (produtos, NCM, CST, CFOP, cruzamentos, benefícios) | Não iniciado | GG | 8–10 sem. | 3, 6 (base mínima) |
 | 5 | Estoque e créditos (Bloco H, planilha, elegibilidade, cálculo, parcelas) | Não iniciado | G | 5–6 sem. | 3, 4, D-01…D-09 |
 | 6 | Motor legislativo (repositório, versionamento, vigência, monitoramento) | Não iniciado | G | 5–6 sem. | 1 |
-| 7 | Reforma Tributária (IBS, CBS, IS, transição 2026–2033, cadeia) | Não iniciado | GG | 8–10 sem. | 4, 6 |
-| 8 | Planejamento (Simples, Presumido, Real, comparativos) | Não iniciado | G | 6–8 sem. | 3, 6 |
+| 7 | Reforma Tributária (IBS, CBS, IS, transição 2026–2033, cadeia) | Em desenvolvimento (calendário legal pronto; valores aguardam alíquotas — B-09) | GG | 8–10 sem. | 4, 6 |
+| 8 | Planejamento (Simples, Presumido, Real, comparativos) | Em desenvolvimento (comércio, 2026 — DEC-009) | G | 6–8 sem. | 3, 6 |
 | 9 | Relatórios, dashboards, PPTX, assistente IA | Não iniciado | G | 6–8 sem. | 5, 7, 8 |
 | 10 | Segurança, LGPD, testes de aceitação, produção | Não iniciado | M | 4–5 sem. | todas |
 
@@ -94,6 +94,7 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 | F-008 | Painel resumo | 1 | Concluído |
 | F-009 | Implantação via Docker Compose | 1 | Em testes (falhou na primeira tentativa do usuário em 01/12/2026; erro a diagnosticar — B-07) |
 | F-015 | Versão navegador (página no claude.ai): empresas, importação/conferência de SPED, painel | 1 | Concluído (`web/`; detector JS idêntico ao Python em 15 casos) |
+| F-016 | Identidade visual Planning no sistema (Nunito, teal #00C896, logo, tabelas no padrão da marca) | 1 | Concluído (v0.2.0) |
 | F-010 | Carga dos Dados Abertos do CNPJ | 2 | Não iniciado |
 | F-011 | Consulta de CNPJ via provedor contratado (opcional) | 2 | Não iniciado |
 | F-012 | Situação no Simples / MEI de participantes | 2 | Não iniciado |
@@ -119,13 +120,13 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 | F-045 | Relatório de crédito de estoque | 5 | Não iniciado |
 | F-050 | Repositório de normas versionado | 6 | Não iniciado |
 | F-051 | Monitoramento legislativo e alertas | 6 | Não iniciado |
-| F-060 | Simulação IBS/CBS/IS 2026–2033 | 7 | Não iniciado |
+| F-060 | Simulação IBS/CBS/IS 2026–2033 | 7 | Em desenvolvimento (calendário legal e frações de ICMS/PIS/COFINS em R$ prontos; CBS/IBS em R$ aguardam B-09) |
 | F-061 | Impacto na cadeia (fornecedores/clientes, Simples) | 7 | Não iniciado |
-| F-062 | Simuladores de preço, fornecedor, crédito e cenários | 7–8 | Não iniciado |
-| F-070 | Simples Nacional (anexos, faixas, Fator R, sublimites) | 8 | Não iniciado |
-| F-071 | Lucro Presumido | 8 | Não iniciado |
-| F-072 | Lucro Real | 8 | Não iniciado |
-| F-073 | Comparativo e recomendação com restrições legais | 8 | Não iniciado |
+| F-062 | Simuladores de preço, fornecedor, crédito e cenários | 7–8 | Em desenvolvimento (fornecedor e cenários por edição de dados: em testes; preço: aguarda B-09; crédito de estoque: aguarda B-02) |
+| F-070 | Simples Nacional (anexos, faixas, Fator R, sublimites) | 8 | Em testes (Anexo I, teto e sublimite; Anexos II–V e Fator R pendentes; validação profissional — B-10) |
+| F-071 | Lucro Presumido | 8 | Em testes (comércio, trimestral, LC 224/2025; validação profissional — B-10) |
+| F-072 | Lucro Real | 8 | Em testes (comércio, trimestral, PIS/COFINS não cumulativo; sem e-Lalur detalhado; validação profissional — B-10) |
+| F-073 | Comparativo e recomendação com restrições legais | 8 | Em testes (comparativo com elegibilidade e alertas; sem recomendação automática) |
 | F-080 | 11 relatórios técnicos (PDF/XLSX/DOCX) | 9 | Não iniciado |
 | F-081 | Apresentação executiva PPTX | 9 | Não iniciado |
 | F-082 | Plano de implementação personalizado | 9 | Não iniciado |
@@ -169,16 +170,15 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 | 9 | Relatórios com memória de cálculo e fundamento em 100% dos valores; assistente sem número fora de ferramenta em bateria de perguntas |
 | 10 | Teste de intrusão, revisão LGPD, backup/restauração testados |
 
-## 6. Próximos passos (Fase 2)
+## 6. Próximos passos
 
 1. Tornar o repositório do GitHub privado (B-08).
-2. Subir a stack localmente com `make up` e confirmar a construção das imagens Docker (F-009).
-3. Decidir sobre a antecipação da Fase 5 (DEC-002).
-4. Responder às dúvidas D-01 a D-09 (podem correr em paralelo; bloqueiam a Fase 5).
-5. Definir provedor de CNPJ (Dados Abertos apenas, ou Dados Abertos + SERPRO).
-6. Implementar `integrations/cnpj` com carga dos Dados Abertos e registro em `consultas_externas`.
-7. Enriquecer participantes a partir do 0150 (depende de F-020 parcial).
-8. Reunir arquivos SPED reais anonimizados de 3–5 clientes (Presumido, Real, monofásico, ST, importador) para a suíte de testes da Fase 3.
+2. Especialista tributário conferir o comparativo de regimes com 3 empresas reais e o texto oficial das normas de TAX_RULES §6 (B-10).
+3. Responder às dúvidas D-01 a D-09 (B-02) — libera o crédito de estoque.
+4. Decidir sobre DEC-002 (ordem das fases restantes) agora que parte das Fases 7 e 8 foi antecipada.
+5. Fase 2: provedor de CNPJ (B-03) e carga dos Dados Abertos.
+6. Fase 3: arquivos SPED reais anonimizados (B-05) para levar o comparativo a usar dados da escrituração, em vez de digitados.
+7. Ampliar o planejamento: Anexos II a V e Fator R do Simples; serviços e indústria no Presumido e no Real.
 
 ## 7. Bloqueios e pendências abertas
 
@@ -191,6 +191,8 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 | B-04 | Fonte oficial para opção pelo regime regular de IBS/CBS no Simples | F-013 | Externa (RFB/CGSN) | 01/12/2026 | Aberta |
 | B-05 | Arquivos SPED reais anonimizados para testes | Critério de aceite da Fase 3 | Usuário | 01/12/2026 | Aberta |
 | B-06 | Conferência da especificação oficial do CNPJ alfanumérico | F-003 | Desenvolvimento | 01/12/2026 | Aberta |
+| B-09 | Alíquotas de referência da CBS e do IBS não fixadas | Valores de CBS/IBS (F-060), simulador de preços | Externa (Senado/TCU) | 01/12/2026 | Aberta |
+| B-10 | Validação profissional dos motores de regimes em ≥ 3 empresas reais e conferência do texto oficial das normas usadas (TAX_RULES §6) | Estado `Validado` de F-070 a F-073 | Especialista tributário | 01/12/2026 | Aberta |
 | B-07 | Docker não funcionou no computador do usuário | F-009 | Desenvolvimento (precisa da mensagem de erro) | 01/12/2026 | Aberta — contornada pela versão navegador (DEC-006) |
 
 ## 8. Registro de decisões
@@ -202,6 +204,9 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 | DEC-003 | 01/12/2026 | Stack: Python/FastAPI, PostgreSQL, Celery/Redis, React/TypeScript/Tailwind (conforme prompt mestre §20) | Fase 1 | Aprovada |
 | DEC-004 | 01/12/2026 | Cálculos tributários apenas por motores determinísticos; IA só interpreta e apresenta | Prompt mestre §15 e §22 | Aprovada |
 | DEC-005 | 01/12/2026 | Remontar o código da Fase 1 a partir da documentação (código anterior indisponível) e versionar em Git | Usuário ("execute a montagem do programa") | Executada (v0.1.1) |
+| DEC-007 | 01/12/2026 | Aplicar a identidade visual Planning ao sistema (skill planning-brand) | Usuário | Executada (v0.2.0) |
+| DEC-008 | 01/12/2026 | Simulações com empresa de demonstração (dados fictícios) e somente lei firme: nada estimado para CBS/IBS nem para o crédito de estoque | Usuário | Aprovada |
+| DEC-009 | 01/12/2026 | Antecipar parte das Fases 7 e 8 (comércio, 2026) antes das Fases 2–6, a pedido do usuário ("rode todas as fases"); motores entram como `Em testes` e só passam a `Validado` com B-10 | Usuário | Aprovada |
 | DEC-006 | 01/12/2026 | Uso diário pelo navegador via página no claude.ai, sem instalação; o backend Python continua sendo o sistema principal e a referência dos motores. Lógica portada para JS deve ficar idêntica ao Python, com teste de comparação | Usuário ("Versão no Claude") | Aprovada |
 
 ## 9. Histórico de revisões deste documento
@@ -213,6 +218,7 @@ Estados: Não iniciado · Em desenvolvimento · Em testes · Validado · Conclu�
 | r3 | 01/12/2026 | Montagem do programa (v0.1.1): código remontado e versionado em Git local; 47 testes; F-000 em desenvolvimento; F-009 e B-07 (Docker) incluídos; DEC-005; regra 0.1.4 e 0.3.6 |
 | r4 | 01/12/2026 | Código publicado no GitHub: F-000 concluída, B-01 resolvida, B-08 (visibilidade pública) aberta, §10 com o endereço do repositório |
 | r5 | 01/12/2026 | Versão navegador publicada (F-015, DEC-006); B-07 atualizada (Docker falhou no computador do usuário) |
+| r6 | 01/12/2026 | v0.2.0: identidade Planning (F-016), motores de regimes e fornecedores e calendário da Reforma (F-060, F-062, F-070 a F-073 em testes); DEC-007 a DEC-009; B-09 e B-10 |
 
 ## 10. Localização dos artefatos
 

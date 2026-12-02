@@ -24,3 +24,6 @@ frontend/dist/
 
 # sistema
 .DS_Store
+
+# capturas de tela dos testes de navegador
+web/teste/*.png

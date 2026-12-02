@@ -1,6 +1,6 @@
 [project]
 name = "inteligencia-tributaria"
-version = "0.1.1"
+version = "0.2.0"
 description = "Plataforma de Inteligência Tributária — Reforma Tributária, planejamento de regimes e créditos de estoque"
 requires-python = ">=3.12"
 dependencies = [

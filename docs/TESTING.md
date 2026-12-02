@@ -1,6 +1,6 @@
 # TESTING.md — Estratégia de testes
 
-Atualizado em 01/12/2026 · v0.1.1 · **47 testes, todos passando** (PostgreSQL 16 real)
+Atualizado em 01/12/2026 · v0.2.0 · **58 testes de backend passando** (PostgreSQL 16 real) + testes de equivalência e de navegador da versão web
 
 ## 1. Como executar
 
@@ -20,11 +20,21 @@ cd ../frontend && npm run build # checagem de tipos + build
 | `test_cnpj.py` | 15 | DV numérico e alfanumérico (exemplo RFB 12.ABC.345/01DE-35), DV com letra, máscaras, minúsculas, sequências repetidas, tamanhos inválidos, caractere especial, formatação, raiz e matriz |
 | `test_detector.py` | 12 | Identificação dos 4 tipos SPED; retificadora; versão da ECD via I010; UTF-8 com BOM; assinatura após 9999; CNPJ inválido e alfanumérico no 0000; arquivo truncado; linha removida (9900 e 9999 divergentes); arquivo desconhecido; hash estável |
 | `test_api.py` | 16 | Health, enums, autenticação obrigatória, login inválido auditado, cadastro, CNPJ inválido, duplicidade, filial e estabelecimento fora da raiz, **isolamento entre organizações**, papel leitor sem escrita, importação com vínculo e escrituração, retificadora vira vigente, duplicidade de arquivo, empresa divergente, pendências, painel sem valores fictícios |
+| `test_planejamento.py` | 11 | Simples (empresa demo, sublimite, teto), Presumido (empresa demo e LC 224 com CSLL a partir de abril), Real (PIS/COFINS não cumulativo, IRPJ/CSLL trimestral), fornecedores por regime, calendário da Reforma — **todos com valores calculados à mão** |
 | `test_modelo.py` | 4 | Nenhuma coluna FLOAT; tabelas de resultado com `confianca`; rastreabilidade `arquivo_id/linha/registro`; natureza e vigência dos parâmetros |
 
 Os arquivos SPED dos testes são **sintéticos** (`tests/sped_sintetico.py`), com CNPJ fictício de DV válido e Bloco 9 coerente.
 
-## 3. Verificações executadas na montagem de 01/12/2026
+## 3. Versão navegador (`web/teste/`)
+
+| Teste | Resultado em 01/12/2026 |
+|---|---|
+| `comparar.js` — detector JS × Python | 15 casos × 3 tamanhos de pedaço, idênticos |
+| `comparar_simulacao.js` — motores JS × Python | 287 casos (77 regimes, 180 fornecedores, 30 calendários), idênticos ao centavo |
+| `sha.js` — SHA-256 × Node crypto | 27 amostras × 4 tamanhos; 64 MB em ~0,6 s |
+| `e2e.mjs` / `e2e_sim.mjs` — Playwright, desktop e celular, claro e escuro | Sem erros de JavaScript; sem rolagem horizontal da página |
+
+## 4. Verificações executadas na montagem de 01/12/2026
 
 | Verificação | Resultado |
 |---|---|
@@ -35,7 +45,7 @@ Os arquivos SPED dos testes são **sintéticos** (`tests/sped_sintetico.py`), co
 | Fluxo ponta a ponta (API real + worker Celery + Redis + frontend) | CLI criou organização; login; cadastro; 4 uploads identificados; arquivo corrompido marcado com 2 pendências; tarefa `arquivos.reidentificar` executada pelo worker; telas conferidas em navegador |
 | `docker compose` | Arquivo validado; **imagens não construídas** (ambiente sem Docker daemon) — validar na primeira execução local |
 
-## 4. Pirâmide planejada
+## 5. Pirâmide planejada
 
 | Nível | Ferramenta | Conteúdo |
 |---|---|---|
@@ -47,7 +57,7 @@ Os arquivos SPED dos testes são **sintéticos** (`tests/sped_sintetico.py`), co
 | Frontend | Vitest, Playwright (Fase 9) | Fluxos principais |
 | Aceitação | Especialista tributário | Assinatura de cada cenário abaixo |
 
-## 5. Cenários de aceitação (Seção 23 do escopo)
+## 6. Cenários de aceitação (Seção 23 do escopo)
 
 | # | Cenário | Fases | Resultado esperado definido por |
 |---|---|---|---|
@@ -66,6 +76,6 @@ Os arquivos SPED dos testes são **sintéticos** (`tests/sped_sintetico.py`), co
 
 Regra: nenhum motor é considerado pronto porque a tela funciona; ele está pronto quando reproduz, ao centavo, os resultados esperados aprovados.
 
-## 6. Dados reais
+## 7. Dados reais
 
 Arquivos de clientes usados em testes devem ser anonimizados (CNPJ/CPF/nomes substituídos de forma consistente) por script próprio antes de entrar no repositório. Arquivos não anonimizados nunca são versionados (`.gitignore` bloqueia `storage/` e `dados_reais/`).

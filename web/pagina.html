@@ -3,81 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inteligência Tributária</title>
+<title>Planning · Inteligência Tributária</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: boletim técnico sóbrio — precisão de escritório contábil, nada decorativo.
-   IDEA: um livro de escrituração fiscal: cabeçalho de boletim, colunas pautadas, carimbos de conferência.
-   PICTURE: o próprio painel — números grandes pautados e a régua de arquivos por tipo.
-   COLOUR and TYPE: branco, tinta #14161a, petróleo #0b5d63, cinza de pauta; Libre Caslon nos títulos, Inter no resto.
-   LAYOUT: cabeçalho com navegação; conteúdo até 1240px; tabelas pautadas que empilham no celular. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mut:light-dark(#5b6470,#93a3a6);
---rule:light-dark(#e2e5e9,#22302f);--soft:light-dark(#f4f6f7,#111c1e);--acc:light-dark(#0b5d63,#5fc0c4);--accbg:light-dark(#e6f1f1,#12292b);
---warn:light-dark(#8a5a00,#e0b15a);--warnbg:light-dark(#fbf3e2,#2a2212);--err:light-dark(#a32626,#f08c8c);--errbg:light-dark(#fbeaea,#2c1515);--ok:light-dark(#22663f,#7fcf9c)}
+/* VOICE: consultoria tributária Planning — clara, precisa, sem enfeite.
+   IDEA: um parecer de planejamento: a conclusão em cima, os números pautados embaixo, cada valor com sua lei.
+   PICTURE: as barras do comparativo de regimes, grandes, no topo das Simulações; no painel, os números da carteira.
+   COLOUR and TYPE: identidade Planning — branco, preto #1A1A1A, teal #00C896 (faixa, barras, botões), teal suave #E8F8F5; Nunito.
+   LAYOUT: faixa teal fina no topo, logo à esquerda; conteúdo até 1240px; tabelas pautadas que empilham no celular. */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#1A1A1A);--ink:light-dark(#1A1A1A,#FFFFFF);--mut:light-dark(#4A4A4A,#F5F5F5);
+--rule:light-dark(#E6E6E6,#4A4A4A);--soft:light-dark(#F5F5F5,#262626);--acc:#00C896;--acc2:#4FD1C5;--accbg:light-dark(#E8F8F5,#0F2E27)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.num{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400}
-h1{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
-h2{font-size:24px;line-height:1.15;margin:0 0 14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,Poppins,Montserrat,Calibri,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 14px;font-weight:600}
+h3{font-size:17px;margin:0 0 8px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header{border-bottom:1px solid var(--rule)}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-.marca{font-weight:600;letter-spacing:.01em}.marca small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+header{border-top:8px solid var(--acc);border-bottom:1px solid var(--rule)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.marca{display:flex;align-items:center;gap:14px}.marca img{height:40px;width:auto;display:block}
+.marca small{display:block;color:var(--mut);font-size:13px;border-left:2px solid var(--acc);padding-left:12px;line-height:1.3}
+.logo-escuro{display:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo-claro{display:none!important}:root:not([data-theme=light]) .logo-escuro{display:block!important}}
+:root[data-theme=dark] .logo-claro{display:none!important}:root[data-theme=dark] .logo-escuro{display:block!important}
 nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:var(--mut);text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
-nav a[aria-current=page]{color:var(--acc);background:var(--accbg)}
-nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-main{padding-block:clamp(24px,4vw,48px)}
-.lede{color:var(--mut);margin:0 0 28px;max-width:70ch}
-.aviso{border:1px solid var(--rule);background:var(--soft);border-radius:10px;padding:12px 16px;margin-bottom:24px;font-size:14px}
-.aviso.err{background:var(--errbg);border-color:transparent;color:var(--err)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));column-gap:18px;gap:0;border-top:2px solid var(--ink)}
-.met{padding:18px 0;border-bottom:1px solid var(--rule)}
-.met .num{font-size:clamp(34px,4.5vw,48px);line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+nav a{color:var(--mut);text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{color:var(--ink);background:var(--accbg);box-shadow:inset 0 -3px 0 var(--acc)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{padding-block:clamp(24px,4vw,44px)}
+.lede{color:var(--mut);margin:0 0 26px;max-width:72ch}
+.aviso{border:1px solid var(--rule);background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:24px;font-size:14px}
+.aviso.err{border-color:var(--ink);font-weight:600}
+.selo{display:inline-block;font-size:13px;color:var(--mut);background:var(--soft);border-radius:99px;padding:4px 12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));column-gap:18px;border-top:3px solid var(--acc)}
+.met{padding:16px 0;border-bottom:1px solid var(--rule)}
+.met .num{font-size:clamp(32px,4.4vw,44px);font-weight:800;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
 .met .lab{font-size:14px;color:var(--mut)}
-.met.futura .num{font:500 14px/1.4 Inter,sans-serif;color:var(--mut);margin-top:10px}
+.met.futura .num{font-size:14px;font-weight:600;color:var(--mut);margin-top:10px}
 .cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;margin-top:40px}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 .barra{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
-.barra .t{height:12px;background:var(--soft);border-radius:2px;overflow:hidden}.barra .t i{display:block;height:100%;background:var(--acc)}
-.barra b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
-.card{border:1px solid var(--rule);border-radius:12px;padding:20px;margin-bottom:28px}
+.barra .t{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.barra .t i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.barra b{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.card{border:1px solid var(--rule);border-radius:14px;padding:20px;margin-bottom:28px;background:var(--bg)}
 form.linha{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1.4fr) 5em auto;gap:10px;align-items:end}
 @media(max-width:860px){form.linha{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.linha .larga{grid-column:1/-1}}
-label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
-input,select{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:44px}
-button{font:500 15px Inter,sans-serif;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#0d1416)}
-button.sec{background:transparent;color:var(--acc)}button.perigo{border-color:var(--err);color:var(--err);background:transparent}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px;font-weight:600}
+input,select{width:100%;font:16px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus,select:focus{border-color:var(--acc)}
+button{font:700 15px Nunito,system-ui,sans-serif;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:#1A1A1A}
+button.sec{background:transparent;color:var(--ink);border-color:var(--acc)}button.perigo{border-color:var(--rule);color:var(--mut);background:transparent;font-weight:600}
+button[aria-pressed=true]{background:var(--accbg)}
 button:disabled{opacity:.55;cursor:default}
-.drop{border:2px dashed var(--rule);border-radius:12px;padding:28px;text-align:center;transition:border-color .15s,background .15s}
-.drop.on{border-color:var(--acc);background:var(--accbg)}
+.drop{border:2px dashed var(--acc2);border-radius:14px;padding:28px;text-align:center;transition:background .15s}
+.drop.on{background:var(--accbg)}
 .drop p{margin:6px 0;color:var(--mut)}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px}.ctl>div{flex:1 1 260px}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-weight:500;color:var(--mut);font-size:13px;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
-td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top;overflow-wrap:anywhere}
+th{text-align:left;font-weight:700;color:#1A1A1A;background:var(--acc);font-size:13px;padding:9px 10px}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top;overflow-wrap:anywhere}
+tbody tr:nth-child(even) td{background:var(--accbg)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{background:#1A1A1A!important;color:#FFFFFF;font-weight:700;border-color:#1A1A1A}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap}
 .mut{color:var(--mut);font-size:13px}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
-.tag.ok{background:var(--accbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.err{background:var(--errbg);color:var(--err)}.tag.neu{background:var(--soft);color:var(--mut)}
-details summary{cursor:pointer;color:var(--acc);font-size:13px;margin-top:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--soft);color:var(--ink)}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.tag.ok{background:var(--accbg)}.tag.ok::before{background:var(--acc)}
+.tag.warn{background:var(--soft);box-shadow:inset 0 0 0 1px var(--mut)}.tag.warn::before{background:var(--mut)}
+.tag.err{background:#1A1A1A;color:#FFFFFF}.tag.err::before{background:#FFFFFF}
+.tag.neu::before{display:none}
+details summary{cursor:pointer;color:var(--ink);font-size:13px;margin-top:6px;font-weight:700;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
 details ul{margin:8px 0 0;padding-left:18px;font-size:13px}
 .prog{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
 .lista-imp{margin-top:16px}.lista-imp>div{padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .vazio{padding:28px 0;color:var(--mut);text-align:center}
 .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acoes button{min-height:36px;padding:6px 12px;font-size:13px}
+/* simulações */
+.comp{display:grid;gap:14px;margin:6px 0 10px}
+.reg{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) minmax(0,9.5em);gap:14px;align-items:center}
+.reg .nome{font-weight:700}.reg .nome small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.reg .t{height:34px;background:var(--soft);border-radius:8px;overflow:hidden}.reg .t i{display:block;height:100%;background:var(--acc2);border-radius:8px}
+.reg.melhor .t i{background:var(--acc)}.reg.inel .t{background:repeating-linear-gradient(135deg,var(--soft) 0 8px,transparent 8px 16px)}
+.reg .v{text-align:right;font-weight:800;font-size:clamp(17px,2.2vw,22px);font-variant-numeric:tabular-nums;white-space:nowrap}.reg .v small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+@media(max-width:600px){.reg{grid-template-columns:minmax(0,1fr) auto}.reg .t{grid-column:1/-1;grid-row:2;height:22px}}
+.form-sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.presets button{min-height:38px;padding:6px 14px;font-size:14px}
+.nota{border-left:4px solid var(--acc);background:var(--accbg);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0;font-size:15px}
+.secao{margin-top:44px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#sim-tabela,#forn-tabela{min-width:560px}#ref-tabela{min-width:820px}
+#ref-tabela td:last-child{min-width:260px}#ref-tabela td:first-child{white-space:nowrap}
 footer{border-top:1px solid var(--rule);padding-block:18px;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}footer img{height:22px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.barra{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.5em}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.barra{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.5em}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header><div class="wrap top">
-  <div class="marca">Inteligência Tributária<small>Versão navegador · v0.1.1 · Fase 1</small></div>
-  <nav><a href="#painel" data-v="painel">Painel</a><a href="#empresas" data-v="empresas">Empresas</a><a href="#arquivos" data-v="arquivos">Arquivos</a></nav>
+  <div class="marca"><img class="logo-claro" src="/*LOGO_CLARO*/" alt="Planning"><img class="logo-escuro" src="/*LOGO_ESCURO*/" alt="Planning"><small>Inteligência Tributária<br>v0.2.0 · navegador</small></div>
+  <nav><a href="#painel" data-v="painel">Painel</a><a href="#simulacoes" data-v="simulacoes">Simulações</a><a href="#empresas" data-v="empresas">Empresas</a><a href="#arquivos" data-v="arquivos">Arquivos</a></nav>
 </div></header>
 <main class="wrap">
   <div id="estado" class="aviso">Conectando ao armazenamento…</div>
@@ -89,6 +119,51 @@ footer{border-top:1px solid var(--rule);padding-block:18px;color:var(--mut);font
     <div class="cols">
       <div><h2>Arquivos por tipo</h2><div id="por-tipo"></div></div>
       <div><h2>Últimas importações</h2><div id="ultimas"></div></div>
+    </div>
+  </section>
+
+
+  <section id="v-simulacoes" hidden>
+    <span class="selo">Empresa de demonstração · dados fictícios · ano-calendário 2026 · somente lei em vigor</span>
+    <h1 id="sim-titulo">Comparativo de regimes</h1>
+    <p class="lede" id="sim-lede"></p>
+    <div class="comp" id="sim-barras" aria-label="Total de tributos por regime"></div>
+    <div id="sim-alerta-geral"></div>
+
+    <div class="card secao">
+      <h2>Dados da empresa</h2>
+      <div class="presets" role="group" aria-label="Cenários prontos">
+        <button type="button" class="sec" data-preset="demo">Demonstração · R$ 3 mi</button>
+        <button type="button" class="sec" data-preset="sublimite">Acima do sublimite · R$ 4,2 mi</button>
+        <button type="button" class="sec" data-preset="lc224">Acima de R$ 5 mi · LC 224</button>
+      </div>
+      <form class="form-sim" id="f-sim" novalidate></form>
+      <p class="mut" id="sim-msg" role="status" style="margin:10px 0 0"></p>
+    </div>
+
+    <h2 class="secao">Tributo por tributo</h2>
+    <div class="scroll"><table id="sim-tabela"></table></div>
+    <div id="sim-detalhes" style="margin-top:18px"></div>
+    <details style="margin-top:12px"><summary>Premissas desta simulação</summary><ul id="sim-premissas"></ul></details>
+
+    <div class="secao">
+      <h2>Qual fornecedor sai mais barato?</h2>
+      <p class="lede">O preço da nota não é o custo. O custo é o preço menos os créditos que o comprador pode aproveitar, e esses créditos dependem do regime de quem compra.</p>
+      <form class="form-sim" id="f-forn" novalidate></form>
+      <div class="scroll" style="margin-top:16px"><table id="forn-tabela"></table></div>
+      <p class="mut" id="forn-fund"></p>
+    </div>
+
+    <div class="secao">
+      <h2>Calendário da Reforma para esta empresa</h2>
+      <div class="ctl" style="margin:0 0 12px"><div><label for="ref-reg">Regime de referência</label><select id="ref-reg"><option value="lucro_presumido">Lucro Presumido</option><option value="lucro_real">Lucro Real</option><option value="simples_nacional">Simples Nacional</option></select></div></div>
+      <div class="nota">Os valores de CBS e IBS dependem das alíquotas de referência, que ainda não foram fixadas. Pela decisão de usar só lei firme, eles não são estimados aqui. O que aparece em R$ é o que a lei já define, aplicado aos tributos atuais desta empresa, com as mesmas operações de 2026.</div>
+      <div class="scroll"><table id="ref-tabela"></table></div>
+    </div>
+
+    <div class="secao card">
+      <h2>Crédito presumido de CBS sobre o estoque</h2>
+      <p style="margin:0">Não calculado, por decisão: só lei firme. O cálculo do art. 381 da LC 214/2025 depende das dúvidas D-01 a D-09 (texto oficial, valoração do estoque, regime misto, importados, arredondamento), que ainda aguardam validação do especialista tributário.</p>
     </div>
   </section>
 
@@ -124,13 +199,16 @@ footer{border-top:1px solid var(--rule);padding-block:18px;color:var(--mut);font
     <table class="stack"><thead><tr><th>Arquivo</th><th>Tipo</th><th>CNPJ</th><th>Período</th><th>Situação</th></tr></thead><tbody id="t-arquivos"></tbody></table>
   </section>
 </main>
-<footer><div class="wrap">Sistema principal (código e documentação): github.com/Dtelescontabilidade/Validador-Reforma-Planejamento-Tribut-rio · Cálculos tributários só por regras validadas — nada aqui é crédito reconhecido.</div></footer>
+<footer><div class="wrap"><img class="logo-claro" src="/*LOGO_CLARO*/" alt="Planning"><img class="logo-escuro" src="/*LOGO_ESCURO*/" alt="Planning"><span>Sistema principal (código e documentação): github.com/Dtelescontabilidade/Validador-Reforma-Planejamento-Tribut-rio · Cálculos tributários só por regras validadas — nada aqui é crédito reconhecido.</span></div></footer>
 
 <script>
 /*SHA256*/
 </script>
 <script>
 /*NUCLEO*/
+</script>
+<script>
+/*SIMULACAO*/
 </script>
 <script>
 {
@@ -155,11 +233,12 @@ function erroDb(e) {
 
 /* ---------- navegação ---------- */
 function rota() {
-  const v = ["painel", "empresas", "arquivos"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "painel";
-  for (const s of ["painel", "empresas", "arquivos"]) $("#v-" + s).hidden = s !== v;
+  const v = ["painel", "simulacoes", "empresas", "arquivos"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "painel";
+  for (const s of ["painel", "simulacoes", "empresas", "arquivos"]) $("#v-" + s).hidden = s !== v;
+  if (v === "simulacoes") renderSim();
   document.querySelectorAll("nav a").forEach((a) => (a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
 }
-addEventListener("hashchange", rota); rota();
+addEventListener("hashchange", rota);
 
 /* ---------- regras derivadas ---------- */
 const empresaDe = (cnpj) => (cnpj ? empresas.find((e) => e.raiz === cnpj.slice(0, 8)) : null);
@@ -309,8 +388,146 @@ const drop = $("#drop");
 drop.addEventListener("drop", (e) => importarLista([...e.dataTransfer.files]));
 $("#filtro").addEventListener("change", render);
 
+
+/* ---------- simulações ---------- */
+const NOME_REG = { simples_nacional: "Simples Nacional", lucro_presumido: "Lucro Presumido", lucro_real: "Lucro Real" };
+const CAMPOS_SIM = [
+  ["receita_bruta", "Receita bruta anual", "brl"], ["compras", "Compras de mercadorias no ano", "brl"],
+  ["folha_clt", "Folha de salários (CLT)", "brl"], ["pro_labore", "Pró-labore", "brl"],
+  ["despesas_operacionais", "Despesas operacionais", "brl"], ["despesas_com_credito", "…das quais geram crédito de PIS/COFINS", "brl"],
+  ["aliquota_icms_saida", "ICMS nas vendas (%)", "pct"], ["credito_icms_compras", "Crédito médio de ICMS nas compras (%)", "pct"],
+  ["rat", "RAT (%)", "pct"], ["terceiros", "Terceiros (%)", "pct"],
+];
+const PRESETS = {
+  demo: { receita_bruta: 300000000, compras: 165000000, folha_clt: 36000000, pro_labore: 12000000, despesas_operacionais: 25000000, despesas_com_credito: 15000000, aliquota_icms_saida: "18", credito_icms_compras: "18", rat: "2", terceiros: "5,8" },
+  sublimite: { receita_bruta: 420000000, compras: 231000000, folha_clt: 48000000, pro_labore: 12000000, despesas_operacionais: 32000000, despesas_com_credito: 18000000, aliquota_icms_saida: "18", credito_icms_compras: "18", rat: "2", terceiros: "5,8" },
+  lc224: { receita_bruta: 600000000, compras: 330000000, folha_clt: 66000000, pro_labore: 18000000, despesas_operacionais: 45000000, despesas_com_credito: 25000000, aliquota_icms_saida: "18", credito_icms_compras: "18", rat: "2", terceiros: "5,8" },
+};
+const FORN_PADRAO = { a_nome: "Distribuidora (regime normal)", a_preco: 10000, a_icms: "18", b_nome: "Fabricante (Simples Nacional)", b_preco: 9200, b_icms: "3" };
+let sim = { ...PRESETS.demo }, forn = { ...FORN_PADRAO }, ultimo = null, timerSalvar = null;
+const brl = (c) => (c === null || c === undefined ? "—" : (Number(c) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }));
+const brlCampo = (c) => (Number(c) / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function lerBRL(t) {
+  const s = String(t).replace(/[R$\s]/g, "").replace(/\./g, "").replace(",", ".");
+  if (!/^\d+(\.\d{0,2})?$/.test(s)) return null;
+  const [i, f = ""] = s.split("."); const v = Number(i) * 100 + Number((f + "00").slice(0, 2));
+  return Number.isSafeInteger(v) ? v : null;
+}
+const lerPct = (t) => { const s = String(t).trim().replace(".", ","); return /^\d{1,3}(,\d{1,4})?$/.test(s) ? s : null; };
+const pctFmt = (n, d) => (d ? `${((Number(n) / Number(d)) * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%` : "—");
+
+function montarForm() {
+  $("#f-sim").innerHTML = CAMPOS_SIM.map(([k, rot, t]) => `<div><label for="s-${k}">${rot}</label><input id="s-${k}" data-k="${k}" data-t="${t}" inputmode="decimal" autocomplete="off"></div>`).join("");
+  $("#f-forn").innerHTML = `
+    <div><label for="fa-nome">Fornecedor A</label><input id="fa-nome" data-f="a_nome" maxlength="60"></div>
+    <div><label for="fa-preco">Preço A (R$)</label><input id="fa-preco" data-f="a_preco" data-t="brl" inputmode="decimal"></div>
+    <div><label for="fa-icms">Crédito de ICMS na nota A (%)</label><input id="fa-icms" data-f="a_icms" data-t="pct" inputmode="decimal"></div>
+    <div><label for="fb-nome">Fornecedor B</label><input id="fb-nome" data-f="b_nome" maxlength="60"></div>
+    <div><label for="fb-preco">Preço B (R$)</label><input id="fb-preco" data-f="b_preco" data-t="brl" inputmode="decimal"></div>
+    <div><label for="fb-icms">Crédito de ICMS na nota B (%)</label><input id="fb-icms" data-f="b_icms" data-t="pct" inputmode="decimal"></div>`;
+  preencher();
+}
+function preencher() {
+  for (const [k, , t] of CAMPOS_SIM) $("#s-" + k).value = t === "brl" ? brlCampo(sim[k]) : sim[k];
+  for (const el of document.querySelectorAll("#f-forn input")) { const k = el.dataset.f; el.value = el.dataset.t === "brl" ? brlCampo(forn[k]) : forn[k]; }
+}
+function lerForm() {
+  const novo = { ...sim }, erros = [];
+  for (const [k, rot, t] of CAMPOS_SIM) {
+    const el = $("#s-" + k), v = t === "brl" ? lerBRL(el.value) : lerPct(el.value);
+    el.toggleAttribute("aria-invalid", v === null);
+    if (v === null) erros.push(rot); else novo[k] = v;
+  }
+  const nf = { ...forn };
+  for (const el of document.querySelectorAll("#f-forn input")) {
+    const k = el.dataset.f, v = el.dataset.t === "brl" ? lerBRL(el.value) : el.dataset.t === "pct" ? lerPct(el.value) : el.value.trim() || "—";
+    el.toggleAttribute("aria-invalid", v === null);
+    if (v === null) erros.push(el.previousElementSibling.textContent); else nf[k] = v;
+  }
+  return { novo, nf, erros };
+}
+
+function renderSim() {
+  let res;
+  try { res = Simulacao.comparar(sim); $("#sim-msg").textContent = ""; }
+  catch (e) { $("#sim-msg").textContent = "Não foi possível simular: " + e.message; return; }
+  ultimo = res;
+  const R = res.receita, eleg = res.resultados.filter((r) => r.elegivel);
+  const mx = Math.max(1, ...eleg.map((r) => Number(r.total)));
+  const melhor = res.resultados.find((r) => r.regime === res.menor_carga);
+  const ord = [...eleg].sort((a, b) => (a.total < b.total ? -1 : 1));
+  $("#sim-titulo").textContent = melhor
+    ? `${NOME_REG[melhor.regime]} tem a menor carga: ${brl(melhor.total)} (${pctFmt(melhor.total, R)} da receita)`
+    : "Nenhum regime disponível para esses dados";
+  $("#sim-lede").textContent = ord.length > 1
+    ? `${ord.slice(1).map((r) => `${brl(r.total - ord[0].total)} a menos que o ${NOME_REG[r.regime]}`).join(" e ")}. Menor carga não é recomendação automática: confira as restrições e premissas abaixo antes de decidir.`
+    : "";
+  $("#sim-barras").innerHTML = res.resultados.map((r) => r.elegivel
+    ? `<div class="reg${r.regime === res.menor_carga ? " melhor" : ""}"><div class="nome">${NOME_REG[r.regime]}<small>lucro líquido ${brl(r.lucro_liquido)}</small></div><div class="t"><i style="width:${(Number(r.total) / mx) * 100}%"></i></div><div class="v">${brl(r.total)}<small>${pctFmt(r.total, R)} da receita</small></div></div>`
+    : `<div class="reg inel"><div class="nome">${NOME_REG[r.regime]}<small>não permitido</small></div><div class="t"></div><div class="v" style="font-size:14px;font-weight:600">${esc(r.motivo.split(".")[0])}</div></div>`).join("");
+  // tabela tributo × regime
+  const tribs = [...new Set(res.resultados.flatMap((r) => r.linhas.map((l) => l.tributo)))];
+  const val = (r, t) => { const l = r.linhas.find((x) => x.tributo === t); return r.elegivel ? (l ? brl(l.valor) : "—") : "—"; };
+  $("#sim-tabela").innerHTML = `<thead><tr><th>Tributo</th>${res.resultados.map((r) => `<th class="n">${NOME_REG[r.regime]}</th>`).join("")}</tr></thead><tbody>`
+    + tribs.map((t) => `<tr><td>${esc(t)}</td>${res.resultados.map((r) => `<td class="n">${val(r, t)}</td>`).join("")}</tr>`).join("")
+    + `<tr class="tot"><td>Total de tributos</td>${res.resultados.map((r) => `<td class="n">${brl(r.total)}</td>`).join("")}</tr>`
+    + `<tr><td>Carga sobre a receita</td>${res.resultados.map((r) => `<td class="n">${r.elegivel ? pctFmt(r.total, R) : "—"}</td>`).join("")}</tr>`
+    + `<tr><td>Lucro líquido</td>${res.resultados.map((r) => `<td class="n">${brl(r.lucro_liquido)}</td>`).join("")}</tr>`
+    + `<tr><td>Margem líquida</td>${res.resultados.map((r) => `<td class="n">${r.elegivel ? pctFmt(r.lucro_liquido, R) : "—"}</td>`).join("")}</tr></tbody>`;
+  $("#sim-detalhes").innerHTML = res.resultados.map((r) => `<details><summary>${NOME_REG[r.regime]}: memória de cálculo e fundamento legal</summary>${r.elegivel
+    ? `<ul>${r.linhas.map((l) => `<li><b>${esc(l.tributo)} ${brl(l.valor)}</b> — ${esc(l.memoria)}<br><span class="mut">${esc(l.fundamento)}</span></li>`).join("")}</ul>${r.alertas.length ? `<ul>${r.alertas.map((a) => `<li class="mut">${esc(a)}</li>`).join("")}</ul>` : ""}`
+    : `<p class="mut">${esc(r.motivo)}</p>`}</details>`).join("");
+  $("#sim-premissas").innerHTML = res.premissas.map((p) => `<li>${esc(p)}</li>`).join("");
+  const avisos = res.resultados.flatMap((r) => r.alertas.filter((a) => /LC 224|sublimite/.test(a)));
+  $("#sim-alerta-geral").innerHTML = avisos.map((a) => `<div class="nota">${esc(a)}</div>`).join("");
+  renderForn(); renderReforma();
+}
+function renderForn() {
+  const a = { preco: forn.a_preco, credito_icms: forn.a_icms }, b = { preco: forn.b_preco, credito_icms: forn.b_icms };
+  const linhas = Object.keys(NOME_REG).map((reg) => { try { return [reg, Simulacao.compararFornecedores(a, b, reg)]; } catch { return [reg, null]; } });
+  $("#forn-tabela").innerHTML = `<thead><tr><th>Se a empresa compradora for do</th><th class="n">Custo efetivo · ${esc(forn.a_nome)}</th><th class="n">Custo efetivo · ${esc(forn.b_nome)}</th><th>Compensa comprar de</th></tr></thead><tbody>`
+    + linhas.map(([reg, r]) => r ? `<tr><td>${NOME_REG[reg]}${reg === (ultimo && ultimo.menor_carga) ? ' <span class="tag ok">menor carga</span>' : ""}</td><td class="n">${brl(r.a.custo)}</td><td class="n">${brl(r.b.custo)}</td><td><b>${r.melhor === "empate" ? "Empate" : esc(r.melhor === "a" ? forn.a_nome : forn.b_nome)}</b>${r.melhor !== "empate" ? ` <span class="mut">(${brl(r.diferenca)} a menos por unidade)</span>` : ""}</td></tr>` : "").join("") + "</tbody>";
+  $("#forn-fund").textContent = "Fundamentos: Lucro Real — Leis 10.637/2002 e 10.833/2003, art. 3º, e Lei 14.592/2023 (crédito de PIS/COFINS sobre o valor sem ICMS, inclusive de fornecedor do Simples); Lucro Presumido — Lei 9.718/1998 (sem crédito de PIS/COFINS); Simples — LC 123/2006, art. 23 (sem créditos); fornecedor do Simples — crédito de ICMS pelo percentual informado na nota (LC 123/2006, art. 23, § 1º).";
+}
+function renderReforma() {
+  if (!ultimo) return;
+  const reg = $("#ref-reg").value, r = ultimo.resultados.find((x) => x.regime === reg);
+  const v = (t) => { const l = r && r.elegivel ? r.linhas.find((x) => x.tributo === t) : null; return l ? l.valor : null; };
+  const icms = v("ICMS"), pc = v("PIS") !== null ? v("PIS") + v("COFINS") : null;
+  const semValores = !r || !r.elegivel || (reg === "simples_nacional");
+  const cal = Simulacao.calendario(icms ?? 0n, pc ?? 0n);
+  $("#ref-tabela").innerHTML = `<thead><tr><th>Ano</th><th class="n">PIS + COFINS</th><th class="n">ICMS</th><th>CBS</th><th>IBS</th><th>O que muda</th></tr></thead><tbody>`
+    + cal.map((c) => `<tr><td><b>${c.ano}</b></td><td class="n">${semValores ? "—" : brl(c.pis_cofins)}</td><td class="n">${semValores || icms === null ? "—" : `${brl(c.icms)} <span class="mut">(${c.icms_fracao})</span>`}</td><td>${esc(c.cbs)}</td><td>${esc(c.ibs)}</td><td>${esc(c.observacao)}<br><span class="mut">${esc(c.fundamento)}</span></td></tr>`).join("") + "</tbody>";
+  $("#ref-tabela").closest(".secao").querySelector(".nota").textContent = reg === "simples_nacional"
+    ? "No Simples, PIS, COFINS e (até o sublimite) ICMS estão dentro do DAS. A LC 214/2025 alterou os anexos da LC 123 para 2027 em diante, e a opção pelo regime regular de IBS/CBS muda a conta: por isso não há valores em R$ para o Simples nesta tabela."
+    : (!r || !r.elegivel) ? "Este regime não é permitido para os dados informados."
+    : "Os valores de CBS e IBS dependem das alíquotas de referência, que ainda não foram fixadas. Pela decisão de usar só lei firme, eles não são estimados aqui. O que aparece em R$ é o que a lei já define, aplicado aos tributos atuais desta empresa, com as mesmas operações de 2026.";
+}
+async function salvarSim() {
+  if (!db) return;
+  try { await db.doc("simulacoes/entrada").set({ sim, forn, atualizado_em: new Date().toISOString() }); }
+  catch (e) { $("#sim-msg").textContent = erroDb(e); }
+}
+function aoEditar() {
+  const { novo, nf, erros } = lerForm();
+  sim = novo; forn = nf;
+  if (erros.length) { $("#sim-msg").textContent = "Confira: " + erros.join(", ") + "."; return; }
+  renderSim();
+  clearTimeout(timerSalvar); timerSalvar = setTimeout(salvarSim, 1500);
+}
+montarForm();
+$("#f-sim").addEventListener("input", aoEditar);
+$("#f-forn").addEventListener("input", aoEditar);
+for (const f of ["#f-sim", "#f-forn"]) $(f).addEventListener("submit", (e) => e.preventDefault());
+$("#ref-reg").addEventListener("change", renderReforma);
+document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
+  sim = { ...PRESETS[b.dataset.preset] }; preencher(); renderSim();
+  document.querySelectorAll("[data-preset]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  clearTimeout(timerSalvar); timerSalvar = setTimeout(salvarSim, 800);
+}));
+
 /* ---------- conexão ---------- */
-render();
+render(); rota();
 (async () => {
   for (let i = 0; i < 50 && !(window.claude && window.claude.use); i++) await new Promise((r) => setTimeout(r, 100));
   try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch { db = null; }
@@ -319,6 +536,13 @@ render();
   const pronto = () => { if (carregou.e && carregou.a) { clearTimeout(timer); estado(""); } };
   const falha = (e) => { clearTimeout(timer); estado(e && e.code === "revoked" ? "Acesso a esta página foi alterado. Recarregue." : "Não foi possível carregar os dados.", true); };
   db.collection("empresas").orderBy("razao_social").onSnapshot((s) => { empresas = s.docs.map((d) => d.data()); if (!s.metadata.fromCache) carregou.e = true; pronto(); render(); }, falha);
+  db.doc("simulacoes/entrada").get().then((snap) => {
+    if (!snap.exists) return;
+    const d = snap.data();
+    if (d.sim) sim = { ...sim, ...d.sim };
+    if (d.forn) forn = { ...forn, ...d.forn };
+    preencher(); if (!$("#v-simulacoes").hidden) renderSim();
+  }).catch(() => {});
   db.collection("arquivos").orderBy("importado_em", "desc").limit(1000).onSnapshot((s) => { arquivos = s.docs.map((d) => d.data()); if (!s.metadata.fromCache) carregou.a = true; pronto(); render(); }, falha);
 })();
 }

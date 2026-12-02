@@ -1,6 +1,6 @@
 # TAX_RULES.md — Registro de regras tributárias
 
-Atualizado em 01/12/2026. **Nenhuma regra deste documento está implementada em motor de cálculo na Fase 1.**
+Atualizado em 01/12/2026 (v0.2.0). As regras de planejamento da §6 estão implementadas em motor, em estado **Em testes**; nenhuma está `validado_profissional`.
 Este registro define o que será implementado, com fonte, status de validação e dúvidas abertas.
 
 ## Status possíveis
@@ -107,3 +107,23 @@ A forma de apuração/valoração do estoque em 01/01/2027 depende de **ato do P
 | D-09 | Monofásico na aquisição para Lucro Real (não cumulativo) — confirmar enquadramento na hipótese II | Elegibilidade | Equipe tributária |
 
 Até a resposta, o motor marcará os itens afetados como `pendente` e não somará seu crédito ao "crédito validado".
+
+---
+
+## 6. Regras de planejamento implementadas (v0.2.0 — comércio, ano-calendário 2026)
+
+Implementadas por decisão do usuário (DEC-008/DEC-009) a partir de legislação consolidada, conferida nesta data por fontes secundárias e publicações da Receita Federal. **Status de todas: `implementado` e `testado` quanto ao cálculo; conferência literal do texto oficial e `validado_profissional` pendentes (B-10).** Código: `backend/app/domain/planejamento/` (referência) e `web/simulacao.js`.
+
+| Código | Regra | Fundamento |
+|---|---|---|
+| PLA-01 | Simples, Anexo I: alíquota efetiva = (RBT12 × nominal − parcela a deduzir) ÷ RBT12, por faixa (4% a 19%); tabelas inalteradas desde a LC 155/2016 | LC 123/2006, art. 18 e Anexo I |
+| PLA-02 | Simples: teto R$ 4,8 mi; acima do sublimite de R$ 3,6 mi o ICMS sai do DAS | LC 123/2006, arts. 3º, II, 13-A e 19 |
+| PLA-03 | Simples, Anexo I: CPP no DAS; sem contribuições a terceiros | LC 123/2006, art. 13, VI e § 3º |
+| PLA-04 | Presumido (revenda): presunção 8% (IRPJ) e 12% (CSLL); IRPJ 15% + adicional 10% acima de R$ 60 mil/trimestre; CSLL 9%; limite R$ 78 mi | Lei 9.249/1995, arts. 3º, 15 e 20; Lei 9.430/1996, arts. 1º, 4º, 25 e 29; Lei 9.718/1998, art. 13; Lei 7.689/1988 |
+| PLA-05 | Presumido: +10% nos percentuais de presunção sobre a receita acima de R$ 5 mi/ano (R$ 1,25 mi/trimestre); IRPJ desde jan/2026, CSLL desde abr/2026. Há liminares (TRF-3) suspendendo para contribuintes específicos | LC 224/2025, art. 4º, § 4º, VII e § 5º; Decreto 12.808/2025 |
+| PLA-06 | PIS/COFINS cumulativo 0,65% e 3%; não cumulativo 1,65% e 7,6% com créditos sobre compras e despesas permitidas; ICMS destacado fora da base do débito e do crédito | Leis 9.718/1998, 10.637/2002, 10.833/2003 e 14.592/2023; STF RE 574.706 (Tema 69) |
+| PLA-07 | INSS patronal: 20% + RAT sobre a folha, terceiros (padrão 5,8% para comércio, editável), 20% sobre pró-labore | Lei 8.212/1991, art. 22 |
+| PLA-08 | Crédito do comprador: Real — ICMS + PIS/COFINS (inclusive de fornecedor do Simples); Presumido — só ICMS; Simples — nenhum; fornecedor do Simples — ICMS pelo percentual da nota | Leis 10.637/2002 e 10.833/2003, art. 3º; LC 123/2006, art. 23 |
+| PLA-09 | Calendário da Reforma: 2026 teste (CBS 0,9%, IBS 0,1%, dispensa de recolhimento); 2027–28 CBS plena, PIS/COFINS extintos, IBS 0,1%; 2029–32 ICMS/ISS a 90/80/70/60% e IBS a 10/20/30/40%; 2033 ICMS/ISS extintos | EC 132/2023; LC 214/2025, arts. 343, 344, 346–348, 361–364, 501 e 508 |
+
+Premissas do motor (exibidas na tela): receita e custos uniformes no ano (RBT12 = receita anual); CMV = compras; só mercadorias tributadas normalmente (sem monofásico, ST ou alíquota zero); arredondamento meio-para-cima por tributo; saldos credores não aproveitados; sem compensação de prejuízos; ICMS por alíquota e crédito médios informados.

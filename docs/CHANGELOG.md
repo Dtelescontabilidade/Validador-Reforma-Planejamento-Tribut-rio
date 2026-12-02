@@ -2,7 +2,18 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/) · versionamento semântico.
 
-## [Não lançado]
+## [0.2.0] — 2026-12-01 — Identidade Planning e simulações
+
+### Adicionado
+- Identidade visual Planning na versão navegador: Nunito, teal #00C896, logo (claro/escuro), tabelas com cabeçalho teal e linhas alternadas.
+- Motores de planejamento em `backend/app/domain/planejamento` (referência) e `web/simulacao.js` (porte idêntico, 287 casos): Simples Nacional (Anexo I, teto, sublimite), Lucro Presumido (trimestral, LC 224/2025), Lucro Real (trimestral, PIS/COFINS não cumulativo), INSS, ICMS; custo efetivo por fornecedor conforme o regime do comprador; calendário legal da Reforma 2026–2033 com ICMS e PIS/COFINS em R$ pelas frações da lei.
+- Aba Simulações com empresa de demonstração (fictícia), três cenários prontos, edição dos dados, memória de cálculo e fundamento legal por tributo.
+- 11 testes do motor com resultados calculados à mão; comparação JS × Python ao centavo; teste de navegador das simulações.
+
+### Não incluído (decisão: só lei firme)
+- Valores de CBS/IBS (aguardam alíquotas de referência), simulador de preços e crédito de estoque do art. 381 (aguarda D-01 a D-09).
+
+## [0.1.2] — 2026-12-01 — Versão navegador
 
 ### Adicionado
 - Versão navegador em `web/` (página no claude.ai, privada): cadastro de empresas, importação e conferência estrutural de SPED, painel. Detector e validação de CNPJ portados para JS, idênticos ao Python em 15 casos; SHA-256 incremental em JS puro.

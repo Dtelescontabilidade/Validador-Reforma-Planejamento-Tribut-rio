@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning · Inteligência Tributária</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: consultoria tributária Planning — clara, precisa, sem enfeite.
+   IDEA: um parecer de planejamento: a conclusão em cima, os números pautados embaixo, cada valor com sua lei.
+   PICTURE: as barras do comparativo de regimes, grandes, no topo das Simulações; no painel, os números da carteira.
+   COLOUR and TYPE: identidade Planning — branco, preto #1A1A1A, teal #00C896 (faixa, barras, botões), teal suave #E8F8F5; Nunito.
+   LAYOUT: faixa teal fina no topo, logo à esquerda; conteúdo até 1240px; tabelas pautadas que empilham no celular. */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#1A1A1A);--ink:light-dark(#1A1A1A,#FFFFFF);--mut:light-dark(#4A4A4A,#F5F5F5);
+--rule:light-dark(#E6E6E6,#4A4A4A);--soft:light-dark(#F5F5F5,#262626);--acc:#00C896;--acc2:#4FD1C5;--accbg:light-dark(#E8F8F5,#0F2E27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,Poppins,Montserrat,Calibri,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 14px;font-weight:600}
+h3{font-size:17px;margin:0 0 8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-top:8px solid var(--acc);border-bottom:1px solid var(--rule)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.marca{display:flex;align-items:center;gap:14px}.marca img{height:40px;width:auto;display:block}
+.marca small{display:block;color:var(--mut);font-size:13px;border-left:2px solid var(--acc);padding-left:12px;line-height:1.3}
+.logo-escuro{display:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo-claro{display:none!important}:root:not([data-theme=light]) .logo-escuro{display:block!important}}
+:root[data-theme=dark] .logo-claro{display:none!important}:root[data-theme=dark] .logo-escuro{display:block!important}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{color:var(--ink);background:var(--accbg);box-shadow:inset 0 -3px 0 var(--acc)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{padding-block:clamp(24px,4vw,44px)}
+.lede{color:var(--mut);margin:0 0 26px;max-width:72ch}
+.aviso{border:1px solid var(--rule);background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:24px;font-size:14px}
+.aviso.err{border-color:var(--ink);font-weight:600}
+.selo{display:inline-block;font-size:13px;color:var(--mut);background:var(--soft);border-radius:99px;padding:4px 12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));column-gap:18px;border-top:3px solid var(--acc)}
+.met{padding:16px 0;border-bottom:1px solid var(--rule)}
+.met .num{font-size:clamp(32px,4.4vw,44px);font-weight:800;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.met .lab{font-size:14px;color:var(--mut)}
+.met.futura .num{font-size:14px;font-weight:600;color:var(--mut);margin-top:10px}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;margin-top:40px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.barra{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.barra .t{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.barra .t i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.barra b{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.card{border:1px solid var(--rule);border-radius:14px;padding:20px;margin-bottom:28px;background:var(--bg)}
+form.linha{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1.4fr) 5em auto;gap:10px;align-items:end}
+@media(max-width:860px){form.linha{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.linha .larga{grid-column:1/-1}}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px;font-weight:600}
+input,select{width:100%;font:16px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus,select:focus{border-color:var(--acc)}
+button{font:700 15px Nunito,system-ui,sans-serif;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:#1A1A1A}
+button.sec{background:transparent;color:var(--ink);border-color:var(--acc)}button.perigo{border-color:var(--rule);color:var(--mut);background:transparent;font-weight:600}
+button[aria-pressed=true]{background:var(--accbg)}
+button:disabled{opacity:.55;cursor:default}
+.drop{border:2px dashed var(--acc2);border-radius:14px;padding:28px;text-align:center;transition:background .15s}
+.drop.on{background:var(--accbg)}
+.drop p{margin:6px 0;color:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px}.ctl>div{flex:1 1 260px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;color:#1A1A1A;background:var(--acc);font-size:13px;padding:9px 10px}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top;overflow-wrap:anywhere}
+tbody tr:nth-child(even) td{background:var(--accbg)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{background:#1A1A1A!important;color:#FFFFFF;font-weight:700;border-color:#1A1A1A}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap}
+.mut{color:var(--mut);font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--soft);color:var(--ink)}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.tag.ok{background:var(--accbg)}.tag.ok::before{background:var(--acc)}
+.tag.warn{background:var(--soft);box-shadow:inset 0 0 0 1px var(--mut)}.tag.warn::before{background:var(--mut)}
+.tag.err{background:#1A1A1A;color:#FFFFFF}.tag.err::before{background:#FFFFFF}
+.tag.neu::before{display:none}
+details summary{cursor:pointer;color:var(--ink);font-size:13px;margin-top:6px;font-weight:700;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
+details ul{margin:8px 0 0;padding-left:18px;font-size:13px}
+.prog{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+.lista-imp{margin-top:16px}.lista-imp>div{padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.vazio{padding:28px 0;color:var(--mut);text-align:center}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acoes button{min-height:36px;padding:6px 12px;font-size:13px}
+/* simulações */
+.comp{display:grid;gap:14px;margin:6px 0 10px}
+.reg{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) minmax(0,9.5em);gap:14px;align-items:center}
+.reg .nome{font-weight:700}.reg .nome small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.reg .t{height:34px;background:var(--soft);border-radius:8px;overflow:hidden}.reg .t i{display:block;height:100%;background:var(--acc2);border-radius:8px}
+.reg.melhor .t i{background:var(--acc)}.reg.inel .t{background:repeating-linear-gradient(135deg,var(--soft) 0 8px,transparent 8px 16px)}
+.reg .v{text-align:right;font-weight:800;font-size:clamp(17px,2.2vw,22px);font-variant-numeric:tabular-nums;white-space:nowrap}.reg .v small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+@media(max-width:600px){.reg{grid-template-columns:minmax(0,1fr) auto}.reg .t{grid-column:1/-1;grid-row:2;height:22px}}
+.form-sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.presets button{min-height:38px;padding:6px 14px;font-size:14px}
+.nota{border-left:4px solid var(--acc);background:var(--accbg);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0;font-size:15px}
+.secao{margin-top:44px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#sim-tabela,#forn-tabela{min-width:560px}#ref-tabela{min-width:820px}
+#ref-tabela td:last-child{min-width:260px}#ref-tabela td:first-child{white-space:nowrap}
+footer{border-top:1px solid var(--rule);padding-block:18px;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}footer img{height:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.barra{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.5em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="marca"><img class="logo-claro" src="data:image/png;base64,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" alt="Planning"><img class="logo-escuro" src="data:image/png;base64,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" alt="Planning"><small>Inteligência Tributária<br>v0.2.0 · navegador</small></div>
+  <nav><a href="#painel" data-v="painel">Painel</a><a href="#simulacoes" data-v="simulacoes">Simulações</a><a href="#empresas" data-v="empresas">Empresas</a><a href="#arquivos" data-v="arquivos">Arquivos</a></nav>
+</div></header>
+<main class="wrap">
+  <div id="estado" class="aviso">Conectando ao armazenamento…</div>
+
+  <section id="v-painel" hidden>
+    <h1 id="titulo-painel">Painel</h1>
+    <p class="lede">Indicadores calculados apenas a partir dos arquivos efetivamente importados. O que depende de fases futuras aparece como tal — nunca como zero.</p>
+    <div class="grid" id="metricas"></div>
+    <div class="cols">
+      <div><h2>Arquivos por tipo</h2><div id="por-tipo"></div></div>
+      <div><h2>Últimas importações</h2><div id="ultimas"></div></div>
+    </div>
+  </section>
+
+
+  <section id="v-simulacoes" hidden>
+    <span class="selo">Empresa de demonstração · dados fictícios · ano-calendário 2026 · somente lei em vigor</span>
+    <h1 id="sim-titulo">Comparativo de regimes</h1>
+    <p class="lede" id="sim-lede"></p>
+    <div class="comp" id="sim-barras" aria-label="Total de tributos por regime"></div>
+    <div id="sim-alerta-geral"></div>
+
+    <div class="card secao">
+      <h2>Dados da empresa</h2>
+      <div class="presets" role="group" aria-label="Cenários prontos">
+        <button type="button" class="sec" data-preset="demo">Demonstração · R$ 3 mi</button>
+        <button type="button" class="sec" data-preset="sublimite">Acima do sublimite · R$ 4,2 mi</button>
+        <button type="button" class="sec" data-preset="lc224">Acima de R$ 5 mi · LC 224</button>
+      </div>
+      <form class="form-sim" id="f-sim" novalidate></form>
+      <p class="mut" id="sim-msg" role="status" style="margin:10px 0 0"></p>
+    </div>
+
+    <h2 class="secao">Tributo por tributo</h2>
+    <div class="scroll"><table id="sim-tabela"></table></div>
+    <div id="sim-detalhes" style="margin-top:18px"></div>
+    <details style="margin-top:12px"><summary>Premissas desta simulação</summary><ul id="sim-premissas"></ul></details>
+
+    <div class="secao">
+      <h2>Qual fornecedor sai mais barato?</h2>
+      <p class="lede">O preço da nota não é o custo. O custo é o preço menos os créditos que o comprador pode aproveitar, e esses créditos dependem do regime de quem compra.</p>
+      <form class="form-sim" id="f-forn" novalidate></form>
+      <div class="scroll" style="margin-top:16px"><table id="forn-tabela"></table></div>
+      <p class="mut" id="forn-fund"></p>
+    </div>
+
+    <div class="secao">
+      <h2>Calendário da Reforma para esta empresa</h2>
+      <div class="ctl" style="margin:0 0 12px"><div><label for="ref-reg">Regime de referência</label><select id="ref-reg"><option value="lucro_presumido">Lucro Presumido</option><option value="lucro_real">Lucro Real</option><option value="simples_nacional">Simples Nacional</option></select></div></div>
+      <div class="nota">Os valores de CBS e IBS dependem das alíquotas de referência, que ainda não foram fixadas. Pela decisão de usar só lei firme, eles não são estimados aqui. O que aparece em R$ é o que a lei já define, aplicado aos tributos atuais desta empresa, com as mesmas operações de 2026.</div>
+      <div class="scroll"><table id="ref-tabela"></table></div>
+    </div>
+
+    <div class="secao card">
+      <h2>Crédito presumido de CBS sobre o estoque</h2>
+      <p style="margin:0">Não calculado, por decisão: só lei firme. O cálculo do art. 381 da LC 214/2025 depende das dúvidas D-01 a D-09 (texto oficial, valoração do estoque, regime misto, importados, arredondamento), que ainda aguardam validação do especialista tributário.</p>
+    </div>
+  </section>
+
+  <section id="v-empresas" hidden>
+    <h1>Empresas</h1>
+    <p class="lede">Cadastro manual, com CNPJ numérico ou alfanumérico. Dados cadastrais ficam como “não confirmados” até a consulta em fonte oficial (Fase 2).</p>
+    <div class="card">
+      <form class="linha" id="f-empresa" novalidate>
+        <div class="larga"><label for="e-razao">Razão social</label><input id="e-razao" required maxlength="300" autocomplete="off"></div>
+        <div><label for="e-fant">Nome fantasia</label><input id="e-fant" maxlength="300" autocomplete="off"></div>
+        <div><label for="e-cnpj">CNPJ</label><input id="e-cnpj" required inputmode="text" autocomplete="off" placeholder="00.000.000/0001-00"></div>
+        <div><label for="e-uf">UF</label><input id="e-uf" maxlength="2" autocomplete="off"></div>
+        <div><button type="submit" id="b-empresa">Cadastrar</button></div>
+      </form>
+      <div id="msg-empresa" class="mut" role="status" style="margin-top:10px"></div>
+    </div>
+    <table class="stack"><thead><tr><th>Empresa</th><th>Raiz CNPJ</th><th>Estabelecimentos</th><th>Arquivos</th><th></th></tr></thead><tbody id="t-empresas"></tbody></table>
+  </section>
+
+  <section id="v-arquivos" hidden>
+    <h1>Arquivos</h1>
+    <p class="lede">SPED Fiscal, SPED Contribuições, ECD e ECF. O arquivo é lido no seu navegador e <b>não sai do seu computador</b>: só os dados de identificação e as pendências são guardados.</p>
+    <div class="card">
+      <div class="drop" id="drop">
+        <p><b>Arraste os arquivos .txt aqui</b></p><p>ou</p>
+        <button type="button" class="sec" id="b-escolher">Escolher arquivos</button>
+        <input type="file" id="i-arq" multiple accept=".txt,text/plain" hidden>
+      </div>
+      <div class="ctl"><div><label for="s-emp">Vincular a</label><select id="s-emp"><option value="">Empresa do CNPJ do arquivo (automático)</option></select></div></div>
+      <div class="lista-imp" id="imp"></div>
+    </div>
+    <div class="ctl" style="margin:0 0 12px"><div><label for="filtro">Mostrar</label><select id="filtro"><option value="">Todas as empresas</option></select></div></div>
+    <table class="stack"><thead><tr><th>Arquivo</th><th>Tipo</th><th>CNPJ</th><th>Período</th><th>Situação</th></tr></thead><tbody id="t-arquivos"></tbody></table>
+  </section>
+</main>
+<footer><div class="wrap"><img class="logo-claro" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMkAAABYCAYAAABf/NPjAAAP+0lEQVR42u2de3RV1Z3HP/ucexPCq4IyrWVRHyBGQEWBWsc6EgtYFVDbSUZlWZ9oXTh1qWPrjLpibFc701lOtXbxUAQfpWLShzA+UAoJT0UTCHknl/ASBnwC2gBJ7j17/jj7hp3DvTc3RExoft+1zron5+zfPq/93b/nOQGBQJAKriP3QCBIDSGJQCAkEQiEJAKBkEQgEJIIBEISgUBIIhAISQQCIYlAIBCSCARCEoFASCIQCEkEAiGJQCAkEQiEJAKBkEQgEAhJBAIhiUAgJBEIhCQCgZBEIBCSCARCEoFASCIQCE4Akuh8p926LnTb/42SxygQCATIt4CPID/fadMeVYUZ1BaeTcMbmQBEXppO/Uv/4WsRrWh4fjibFp50lJxA8HdtbhUUeKgCD60V4awhhN33UJ+P9s/WuYSQc6PfsMjB8VYw0JuKRrXJffVQ1iIQkhwvv0MrqqoyAGh4/VYir89GKc3Z03ajnT2ozElG8x0G53MAtraMQrkn44bXodBsmXczkXmz/f6KQxTmuumqUyCUYnE6IIC2FoGQ5HjNxUozZkwLOt/BCzXQt+/d1P/vpWit0M5q4PsAeI7Cc8L+OlPQahen3bSd8hf7oZwncZyP0PkOKidKXlEszaPHgGiKxTMESEa6vsBAs4RkSAlJjk/kqq5kAltWPYgq8Mi+Yh1NzfNxQs+glAaWotVFPpmcFpSrDbGuAHcdSmn6ewVo9wAv7nocVeCxZe4P2DLnlqOiY0ebSQDTgX8F7jG/8fV7gJuACy0yOQnu3QvAFrNMsrST4O8E3TvzlUx00BMd6r0MMvr9msY1JzP80oeIug+RoT+i/o2bgcV4rU1EloxAtR7CA0rnhVHOP4E3lbpFpxDiAWItUyko8GiYO43+WX+i6eD9frh4n2O0QaIJIgb8DPjHDs60FPg5sNQQwNZSJwNDzHofGVKiSb5c5OREUTlRsi9fx74DFxMK/Yy6lU8zavKnRGM3oNU1jLyqmUPRMez6bBfaqcFzljFowGA8t4GdLWsJMZ+ot5rht75Ow4JpDBywlIPRexl+929QeTHUXa0dnMV+Y1Y1p2gzHlgCPGgIYmuKVssn8WRICUm+HBSahGDtu3eyffMvufPOMOdPeZcDX0wEyikuDpF9ZSHKqaB++STG/vAjcm49TKtzGNwDDL/xQzZxAUP7DMVxr6TVvYGG56dw0oClHIrex5m3/xaAxmdmEJnzlB8e1qoDxz0MlAMLgOeBhcDbQItpFwV+DUw2RAkdY3Try4qEdbWf4xmR60rfPS5S2D0kyc3VFBeH8NQ+HOcWHp4VoWbtxZw3ZRXZlz/n+xKFLhkZc8G7lYrXBvnbnAOgdwOQlxdDuTNpZjqO+honfe0tvjg8izNufpL6hWPZ+fwKMjLmA58zY3AYHlNp3Isi4HbgVuA24ApgAhAxD04Dj5t1r5MPPmT1oc3x4ttcawnK2fuS9eOmOG4ieSdNedI8NyfJublp+meuNekEZVPdn16Cp57KZFfFj6ld9wL16x+kdu2Adtqmbtm1RN4cfZTcnrf6ESmaCUB94VC2Lc6h8Iksdiyexwd/aGXni0uonDe8gwcDsMx6ML8wD6uPpV0ALrPatAJnWP28be2bnsBxDz7YsNVvV5AR8CnVVyzfUd9OmpOxk0C2J2kStxvzIuWXEykb0WYGaa2oXzuTujW/p3bdP5ttTkLZdn8bMtUvOpPthRF2FZbT+NKEtv0VswfR+NwkKmYbbdT2ABKR5PFAQEOZh9gH2G21y0mTJPHfU4FHgFUmCtZg5O4ATgKeA14B5gP9rL5HmO2vmMBBJvAAUGL18xqQl8T0O82S/y8zAH8CrDTyEeBNYEYS+W8AfzDyT1szO8A4q+/7gP5APrAWaATqgD8BVyUhg32ci4G5QJmRrQIKge8B2cBic5xHjwOhexhJ4gN8/fosaioaqdm0kW3b+lBaGm7bV1d6CnVrfkHd6vy2gsZk/kTpvDAaRaQol4ZXnmXvku+w/oksti3KZuuiR9n6wmoaF37CtgX7aZw3IRASTpckLpAF7LXaXZYGSeL9Xwt8GEg62ku5tR4FBlt9X2Lt+9AMwGT9zLdIHT/2hdb+TwxJk8n/3jKd4vJnB+TD1mD/gbUvYiKAyfr+VYAoyjLRnkwhp4FN1vqGbnATuk2TODQ0DKSm5lS0diguDlFcHGqr0QKoKz4l7Qrfmj+fDIZIjS/fz64/ejQuqmDrS0/TuPBqdj47uF31cHKS/NxszwzYyVdb0atmYFgHJMkwv1MSPPSthhh7A+RoBT4CBll9f9tsbw300QBsBg6bv5vN76zA8c8zsnZSVBstshk4aP6O9/NgQH4EcMj0EQmQZKrZ3hyI7tUCleaY2gQ+tCEVlk+EIbbdphmoBiqAA1a/h82x3u49JDnuJFzatxMXb5Pk4QTtLgN2WQN1ZUDbJNMkA42cZ6Jh2w3Zskybwcbc+szs18CnAZJcZJEoPrgnW4P4HOA96xiNAX/gfCMX73+HMX/6mFn8LGCNdYzd+BUE8cnpLOu6twZIMi0wwDcasynuvI8D6k2/MeCdwH27LkDQl41pFdcw3wL+08jGz2FFd5Ak9JWHfvPyYlTUXEffvpNoPlSGirkQ87PoTkzjKodorIkmihg/vjU9E05Bzavfo3/oTFoOHyJyaAJbXxmBjnpoHSPsZtDSvIazbvmlX7aSsBDSA35kBmY8+nOqedhY0axH0rCLY8D1wFCz/jejVRqsNp+ZmXQH8EYHD14BXwDXmJk2bgbWAjcbrRA2AYWzTJsgDprZvMzyByL4VQU1hjjfBEYZ06kzM+1eMwHssUypMuDH1qRyLvB1YzYqo7U8o7X/AtwQ6Hcn8JAhUT69JuOemxsvAvwbqAhK70PhgqMhBlr7jrXDoU6qDlB/aQL2o1QrODuBLLTyQ7Vah9Fqf8edMNIsyQbqHcD6BFn3RJhmhTKfNQTJtGbe+IxZakyaASmKJB2jJapNf55ZHEOUOjMIlRmI1Qnkd5iB61qmkWs0XKUx7eLOemfTCGWGIBnm+uLn9o7ZfqoJSPyDIckw4ALTJmomnngIudWKAnpG09F7SKKUPxufN2o5sPxLK4708Y6l0lO073Q5/SFgtfFX1lkE6SiseYalbVZYA0JbpPSM+ZWO7xWf/WMJtu1Pw4ZWVimOss5BGfu/K6HgUIJzi/tvBwxJbDNpmFXCs9uYkXGTz5aPGfOvF9Zu5WuHiSUOH3+syc31t5WUKIYMcRgzxs9wl797BudftN0iQWJTSylN5bJhfJK5h5ycKLo0TP2OS8kMFaKjq8BbhtdSgjdoJyOvau5gYP/ZhB7jg+lzY1dvswZgrIOBHG8XDpg6XpIB7HVOZSbcpr4i+Y5eF+hMctW+7z36fZzuybgXKI+cnKifNVcxior8Oq4xY1qoKhtB9abfEg7dAI+pBFGpIygp8cPD4dg4vtm8kMiyHNT4Vipiq/BiP8VDg/MIbuZm+PSCdknKxA+uzMTjXzZkWWYI4ljESWcQthonHMsBVklyBdB73kWJX+cHVq3cUBOA0JZGUtY9b+rdVcD5JmeRlxejqqo/OLNQ0VG43gtkj1+J1g5KxVIWSGqtyL76VRreqMTT99Dw2tVk9XmRYZMWAAsoLHQZxyhaMreZY6WauftaL1tFu1i4uMFEezQwEz9hGDUaJu6TtFiDozfAs5zyTcYPUvh5lCstfwRr/fsIgJot11Ndv4jK6tvbtpWW+uZKzfs/oq7svKOy7eVv9aOu5P52WXeAuje+y7Zl77Nr+QZqXx3fyRDw452YPJwUIWCAsYEQ6RMJ+hiIn5X2OggBx5OOyc5hjdVusrX/fGt7raW5VEB+udVuWkADdhQC1vhZe/ue2septdqNsfoOhoCXGGe+jwkAjAR+Z5UCdVsI2Om+jz1oReUH51O5dSFaZaNiP+Hc0c+BVhQXhxg3Lkp19WkQnsxhtxGA6tIJVL1ziz8Er2hCqYHUleSi8mJtCcnsq9bSFJ1G1NtG3z4bqF8yh6rCjA4+EtHV12+D8hlmUM82A+swcD9+TuPfgbvwy0TKApnrrpybTuFzHC/5Y+07ZMK+803EL2ommDITmavGD2vP6oYylJ5ibj3mR6Uqt/fDdZ5m1OkbjaZwUSrGRK1RSlNbeS+4cxh7rm+XKm8AyvlGm2/h7XsCddIcqorfZPTEgyjlUfvqAM6Zuhe4noalC1DqYkbntkIuUPBVlZzHnfT7jM19jdk+wSyJzJBQkvNQaQyUVNfQVflUjvWx9h03N+80wZH7rLZnWu2iJqJ4Se903AHOPX09o07fiNauiVTF2vyQyrpL8Bw459z1baaX48TwjK06tn+Ic679Ak+/jsvdKOV/YcXpN5fGv/ofhBg5/W1GTi9AKZ0iShaz8g7Hok0Sycf9mBZjVvwUP08RxPv4xYX7TPtoEgJ5HQQNUl1DV+VjSeT1MfQdlFX4BZvfMabVeyYcXIFfWDnRzGyh7gxwhLr5KymOyXUcuclFRco49DOBfLRWlJT4NyeqFI7rz0q7s2IUFrqcM3Ex9WsWUFt8OkptJ/LX+YQzV9Kw/DPK9+UzCpcxeS1JHh7mOH2tLDhpRLFsJ/R2S/7/AvLxdyv+25heFwKnG9mIGRSY33iewc5ZbMYv1SDJm5Pxc5jBkXKX3db+Oku+JUBiW/62BNcAfqJxtDm31kCep9jquylw3fZxrrLKaHYEjutZ1/+eZaq2Wn08bPX1aU8wv7oX8fBsVcMMqiIPtJlgcTJVbsqhcuO/+Y+oONTWvn7Vt6ldPZ/SecbZf/sy6t+6rl0EjR77TkJv/KCesghxP+1fD7DxLfz6tzg57+2Gyb0HFThqrdBasal+KFWNiynf0w+tHbP9CEmqy4+QBFRbxKt+fS31a+YkfAel4wfmpPF9ra7Kq8A3vtxAlMlJQphU+9I5h+Mln+51J5J3jMP+rFUOf5uJaA0x2vYmE1HTlob9ejckHt1Qj5pdlPKoahwK7jOMPbXJ+Cf6SOg3pNGx9rZt5M1MtG6hbv2jwHiU8iguDvHxx5q8vBhffra4KxGeWAemG8eYkU91DsdLPt3r9hKQxsMv47+DI+Hy54xJ+YUxHfsFZO7Cr/ty0zSHewHsnEibJqmcQmXlI237azf+D3Vl/yI3ixPxAyQK/83DDR28dFVH4teie6Umscmh2oohbUdQ6y1o7VcIP/aY4sYf/o5D3odtRCoqUmlqDwE9IvO+Aj9h+l3893bOxn+dudk4+WuAt/DzTKJBBL0SLj3feXbVCWiCHdEy8SpgASd4pMtJUOyprHyK7n1fSxEI5J/4CATymVOBQEgiEAiEJAKBkEQgEJIIBEISgUBIIhAISQQCIYlAICQRCIQkAoFASCIQCEkEAiGJQCAkEQiEJAKBkEQgEJIIBEISgUAgJBEIhCQCgZBEIBCSCARCEoHgBIJW8hlHgSAl3P8HOKEd0KBQo+oAAAAASUVORK5CYII=" alt="Planning"><img class="logo-escuro" src="data:image/png;base64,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" alt="Planning"><span>Sistema principal (código e documentação): github.com/Dtelescontabilidade/Validador-Reforma-Planejamento-Tribut-rio · Cálculos tributários só por regras validadas — nada aqui é crédito reconhecido.</span></div></footer>
+
+<script>
+// SHA-256 incremental em JS puro (FIPS 180-4), para arquivos de qualquer tamanho lidos em pedaços.
+const Sha256 = (() => {
+  const K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  function criar() {
+    const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    const W = new Uint32Array(64), bloco = new Uint8Array(64);
+    let usado = 0, total = 0;
+    function comprimir(b, o) {
+      for (let i = 0; i < 16; i++) W[i] = (b[o + 4 * i] << 24) | (b[o + 4 * i + 1] << 16) | (b[o + 4 * i + 2] << 8) | b[o + 4 * i + 3];
+      for (let i = 16; i < 64; i++) {
+        const x = W[i - 15], y = W[i - 2];
+        const s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+        const s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0;
+      }
+      let a = H[0], b2 = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const t1 = (h + S1 + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const t2 = (S0 + ((a & b2) ^ (a & c) ^ (b2 & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b2; b2 = a; a = (t1 + t2) | 0;
+      }
+      H[0] += a; H[1] += b2; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+    }
+    function atualizar(dados) {
+      total += dados.length;
+      let i = 0;
+      if (usado) {
+        const n = Math.min(64 - usado, dados.length);
+        bloco.set(dados.subarray(0, n), usado); usado += n; i = n;
+        if (usado === 64) { comprimir(bloco, 0); usado = 0; }
+      }
+      for (; i + 64 <= dados.length; i += 64) comprimir(dados, i);
+      if (i < dados.length) { bloco.set(dados.subarray(i), 0); usado = dados.length - i; }
+    }
+    function hex() {
+      const bits = total * 8, pad = new Uint8Array(((usado < 56 ? 56 : 120) - usado) + 8);
+      pad[0] = 0x80;
+      const hi = Math.floor(bits / 2 ** 32), lo = bits >>> 0, L = pad.length;
+      pad[L - 8] = hi >>> 24; pad[L - 7] = hi >>> 16; pad[L - 6] = hi >>> 8; pad[L - 5] = hi;
+      pad[L - 4] = lo >>> 24; pad[L - 3] = lo >>> 16; pad[L - 2] = lo >>> 8; pad[L - 1] = lo;
+      total -= pad.length; atualizar(pad);
+      return Array.from(H, (x) => x.toString(16).padStart(8, "0")).join("");
+    }
+    return { atualizar, hex };
+  }
+  return { criar };
+})();
+
+
+</script>
+<script>
+// Núcleo puro (sem interface): validação de CNPJ e identificação de arquivos SPED.
+// Porte fiel de backend/app/domain/cnpj.py e backend/app/domain/sped/detector.py (v0.1.1).
+const Nucleo = (() => {
+  const P1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+  const P2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+
+  const normalizarCnpj = (c) => String(c || "").replace(/[.\-\/\s]/g, "").toUpperCase();
+  const dvParcial = (base, pesos) => {
+    let s = 0;
+    for (let i = 0; i < pesos.length; i++) s += (base.charCodeAt(i) - 48) * pesos[i];
+    const r = s % 11;
+    return r < 2 ? 0 : 11 - r;
+  };
+  function calcularDv(base12) {
+    const b = normalizarCnpj(base12);
+    if (!/^[0-9A-Z]{12}$/.test(b)) throw new Error("Base do CNPJ deve ter 12 caracteres alfanuméricos");
+    const d1 = dvParcial(b, P1);
+    return `${d1}${dvParcial(b + d1, P2)}`;
+  }
+  function validarCnpj(c) {
+    const n = normalizarCnpj(c);
+    if (n.length !== 14) throw new Error("CNPJ deve ter 14 posições");
+    if (!/^[0-9A-Z]{12}[0-9]{2}$/.test(n)) throw new Error("Formato inválido: 12 alfanuméricos + 2 dígitos verificadores");
+    if (new Set(n).size === 1) throw new Error("CNPJ com todos os caracteres iguais");
+    if (calcularDv(n.slice(0, 12)) !== n.slice(12)) throw new Error("Dígitos verificadores não conferem");
+    return n;
+  }
+  const cnpjValido = (c) => { try { validarCnpj(c); return true; } catch { return false; } };
+  function formatarCnpj(c) {
+    if (!c) return "—";
+    if (c.length === 8) return `${c.slice(0, 2)}.${c.slice(2, 5)}.${c.slice(5, 8)}`;
+    return `${c.slice(0, 2)}.${c.slice(2, 5)}.${c.slice(5, 8)}/${c.slice(8, 12)}-${c.slice(12)}`;
+  }
+
+  const CAMPOS = {
+    efd_icms_ipi: { versao: 2, finalidade: 3, dt_ini: 4, dt_fin: 5, nome: 6, cnpj: 7, uf: 9 },
+    efd_contribuicoes: { versao: 2, finalidade: 3, dt_ini: 6, dt_fin: 7, nome: 8, cnpj: 9, uf: 10 },
+    ecd: { dt_ini: 3, dt_fin: 4, nome: 5, cnpj: 6, uf: 7, finalidade: 14 },
+    ecf: { versao: 3, cnpj: 4, nome: 5, dt_ini: 10, dt_fin: 11, finalidade: 12 },
+  };
+  const FINALIDADE = {
+    efd_icms_ipi: { 0: "original", 1: "retificadora" },
+    efd_contribuicoes: { 0: "original", 1: "retificadora" },
+    ecd: { 0: "original", 1: "substituta" },
+    ecf: { N: "original", S: "retificadora", F: "original_com_mudanca_forma_tributacao" },
+  };
+  const MAX_PEND = 50;
+
+  function data(v) {
+    if (!v || v.length !== 8 || !/^\d{8}$/.test(v)) return null;
+    const d = +v.slice(0, 2), m = +v.slice(2, 4), a = +v.slice(4);
+    const dt = new Date(Date.UTC(a, m - 1, d));
+    if (a < 1 || dt.getUTCFullYear() !== a || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+    return `${String(a).padStart(4, "0")}-${v.slice(2, 4)}-${v.slice(0, 2)}`;
+  }
+  function tipoPelo0000(c) {
+    const g = (i) => (c.length > i ? c[i] : "");
+    if (g(2) === "LECD") return "ecd";
+    if (g(2) === "LECF") return "ecf";
+    if (data(g(4)) && data(g(5))) return "efd_icms_ipi";
+    if (data(g(6)) && data(g(7))) return "efd_contribuicoes";
+    return "desconhecido";
+  }
+
+  const utf8 = new TextDecoder("utf-8", { fatal: true });
+  const latin1 = new TextDecoder("latin1");
+  const isWs = (b) => b === 32 || b === 9 || b === 10 || b === 13 || b === 11 || b === 12;
+
+  // Recebe pedaços (Uint8Array) em ordem; devolve o resultado da identificação ao final.
+  function criarDetector() {
+    const r = {
+      tipo: "desconhecido", cnpj: null, nome: null, uf: null, data_inicial: null, data_final: null,
+      versao_leiaute: null, finalidade: null, codificacao: null, tamanho_bytes: 0, total_linhas: 0,
+      contagem_registros: {}, cabecalho: {}, pendencias: [],
+    };
+    const pend = (codigo, mensagem, severidade = "erro", linha = null) => r.pendencias.push({ codigo, mensagem, severidade, linha });
+    let resto = null, n = 0, fora = 0, cod = "utf-8", campos0000 = null, tipo = "desconhecido";
+    let total9999 = null, linha9999 = null, apos9999 = false, primeira = true;
+    const cont = new Map(), dec9900 = {};
+
+    function texto(b) {
+      if (cod === "utf-8") {
+        try { return utf8.decode(b); } catch { cod = "latin-1"; }
+      }
+      return latin1.decode(b);
+    }
+    function linha(b) {
+      if (linha9999 !== null) {
+        for (let i = 0; i < b.length; i++) if (!isWs(b[i])) { apos9999 = true; break; }
+        return;
+      }
+      if (primeira) {
+        primeira = false;
+        if (b.length >= 3 && b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf) { b = b.subarray(3); r.cabecalho.bom = "utf-8"; }
+      }
+      let fim = b.length;
+      while (fim > 0 && (b[fim - 1] === 13 || b[fim - 1] === 10)) fim--;
+      b = b.subarray(0, fim);
+      let alto = false, vazio = true;
+      for (let i = 0; i < b.length; i++) { if (b[i] >= 0x80) alto = true; if (!isWs(b[i])) vazio = false; }
+      if (cod === "utf-8" && alto) { try { utf8.decode(b); } catch { cod = "latin-1"; } }
+      if (vazio) return;
+      n++;
+      if (b[0] !== 0x7c) {
+        fora++;
+        if (fora <= MAX_PEND) pend("LINHA_FORA_PADRAO", "Linha não inicia com '|'", "erro", n);
+        return;
+      }
+      let j = 1;
+      while (j < b.length && b[j] !== 0x7c) j++;
+      const reg = latin1.decode(b.subarray(1, j));
+      cont.set(reg, (cont.get(reg) || 0) + 1);
+      if (n === 1) {
+        if (reg !== "0000") pend("SEM_0000", "Primeira linha não é o registro 0000", "erro", 1);
+        else { campos0000 = texto(b).split("|"); tipo = tipoPelo0000(campos0000); }
+      } else if (reg === "I010" && tipo === "ecd") {
+        const c = texto(b).split("|"); if (c.length > 3) r.versao_leiaute = c[3];
+      } else if (reg === "9900") {
+        const c = texto(b).split("|");
+        if (c.length > 3) {
+          if (/^\s*[+-]?\d+\s*$/.test(c[3])) dec9900[c[2]] = parseInt(c[3], 10);
+          else pend("9900_INVALIDO", "Quantidade não numérica no 9900", "erro", n);
+        }
+      } else if (reg === "9999") {
+        linha9999 = n;
+        const c = texto(b).split("|");
+        if (c.length > 2 && /^\s*[+-]?\d+\s*$/.test(c[2])) total9999 = parseInt(c[2], 10);
+        else pend("9999_INVALIDO", "Total de linhas inválido no 9999", "erro", n);
+      }
+    }
+
+    function adicionar(chunk) {
+      r.tamanho_bytes += chunk.length;
+      let buf = chunk, ini = 0;
+      if (resto) { buf = new Uint8Array(resto.length + chunk.length); buf.set(resto); buf.set(chunk, resto.length); resto = null; }
+      let p;
+      while ((p = buf.indexOf(10, ini)) !== -1) { linha(buf.subarray(ini, p + 1)); ini = p + 1; }
+      if (ini < buf.length) resto = buf.slice(ini);
+    }
+
+    function finalizar() {
+      if (resto) { linha(resto); resto = null; }
+      r.codificacao = cod;
+      r.total_linhas = n;
+      r.contagem_registros = Object.fromEntries(cont);
+      r.tipo = tipo;
+      if (fora > MAX_PEND) pend("LINHA_FORA_PADRAO_TOTAL", `${fora} linhas não iniciam com '|' (listadas as primeiras)`);
+      if (campos0000 === null && !r.pendencias.some((p) => p.codigo === "SEM_0000"))
+        r.pendencias.unshift({ codigo: "SEM_0000", mensagem: "Registro 0000 não encontrado na primeira linha", severidade: "erro", linha: 1 });
+      if (tipo === "desconhecido") {
+        if (campos0000 !== null) pend("TIPO_NAO_IDENTIFICADO", "Registro 0000 não corresponde a leiaute conhecido");
+        return r;
+      }
+      const mapa = CAMPOS[tipo];
+      const campo = (k) => {
+        const i = mapa[k];
+        if (i === undefined || !campos0000 || campos0000.length <= i) return null;
+        return campos0000[i].trim() || null;
+      };
+      r.nome = campo("nome"); r.uf = campo("uf");
+      r.data_inicial = data(campo("dt_ini")); r.data_final = data(campo("dt_fin"));
+      if (tipo !== "ecd") r.versao_leiaute = campo("versao");
+      const fin = campo("finalidade");
+      r.finalidade = (FINALIDADE[tipo] || {})[fin ?? ""] ?? fin;
+      for (const k of Object.keys(mapa)) { const v = campo(k); if (v !== null) r.cabecalho[k] = v; }
+      const bruto = campo("cnpj");
+      if (!bruto) pend("CNPJ_AUSENTE", "CNPJ não informado no 0000");
+      else if (!cnpjValido(bruto)) pend("CNPJ_INVALIDO", `CNPJ ${bruto} com dígito verificador inválido`);
+      else r.cnpj = validarCnpj(bruto);
+      if (!r.data_inicial || !r.data_final) pend("PERIODO_INVALIDO", "Período do 0000 ausente ou inválido");
+      else if (r.data_final < r.data_inicial) pend("PERIODO_INVERTIDO", "Data final anterior à inicial");
+      if (!r.versao_leiaute) pend("VERSAO_AUSENTE", "Versão do leiaute não identificada", "alerta");
+      if (linha9999 === null) pend("SEM_9999", "Registro 9999 ausente: arquivo possivelmente truncado");
+      else if (total9999 !== null && total9999 !== n) pend("9999_DIVERGENTE", `9999 declara ${total9999} linhas; arquivo tem ${n}`, "erro", linha9999);
+      const regs9900 = Object.keys(dec9900);
+      if (!regs9900.length) pend("SEM_9900", "Registros 9900 ausentes");
+      else {
+        const todos = [...new Set([...cont.keys(), ...regs9900])].sort();
+        for (const reg of todos) {
+          const dec = dec9900[reg], real = cont.get(reg) || 0;
+          if (dec === undefined) pend("9900_SEM_REGISTRO", `Registro ${reg} (${real} linhas) sem 9900`);
+          else if (dec !== real) pend("9900_DIVERGENTE", `Registro ${reg}: 9900 declara ${dec}, arquivo tem ${real}`);
+        }
+      }
+      if (apos9999) r.cabecalho.conteudo_apos_9999 = "ignorado (assinatura digital)";
+      return r;
+    }
+    return { adicionar, finalizar };
+  }
+
+  return { validarCnpj, cnpjValido, calcularDv, formatarCnpj, normalizarCnpj, criarDetector };
+})();
+
+
+</script>
+<script>
+// Motores de planejamento — porte fiel de backend/app/domain/planejamento (regimes, fornecedores, reforma).
+// Aritmética exata: centavos em BigInt, alíquotas como frações; arredondamento meio-para-cima por tributo.
+// Qualquer mudança aqui ou no Python exige rodar web/teste/comparar_simulacao.js.
+const Simulacao = (() => {
+  const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a || 1n; };
+  const Q = (n, d = 1n) => { if (d < 0n) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; };
+  const add = (a, b) => Q(a.n * b.d + b.n * a.d, a.d * b.d);
+  const sub = (a, b) => Q(a.n * b.d - b.n * a.d, a.d * b.d);
+  const mul = (a, b) => Q(a.n * b.n, a.d * b.d);
+  const qi = (i) => Q(BigInt(i));
+  const pct = (s) => { // "0,65" -> 0,0065
+    const t = String(s).replace(",", ".").trim();
+    if (!/^\d+(\.\d+)?$/.test(t)) throw new Error(`Percentual inválido: ${s}`);
+    const [i, f = ""] = t.split(".");
+    return Q(BigInt(i + f), 100n * 10n ** BigInt(f.length));
+  };
+  const arred = (x) => { if (x.n < 0n) throw new Error("arred só para valores não negativos"); return (2n * x.n + x.d) / (2n * x.d); };
+  const floorDiv = (a, b) => { const q = a / b; return (a % b !== 0n && (a < 0n) !== (b < 0n)) ? q - 1n : q; };
+  const dividir = (total, partes) => { const p = BigInt(partes), base = floorDiv(total, p); return [...Array(partes - 1).fill(base), total - base * (p - 1n)]; };
+  const max0 = (x) => (x > 0n ? x : 0n);
+  const brl = (c) => { const v = Number(c) / 100; return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
+
+  const FUND = {
+    simples_anexo1: "LC 123/2006, Anexo I (redação da LC 155/2016) e art. 18, §§ 1º e 1º-A",
+    simples_teto: "LC 123/2006, art. 3º, II (R$ 4.800.000,00)",
+    simples_sublimite: "LC 123/2006, arts. 13-A e 19 (sublimite de R$ 3.600.000,00: ICMS fora do DAS)",
+    simples_cpp: "LC 123/2006, art. 13, VI e § 3º (CPP no DAS no Anexo I; dispensa de terceiros)",
+    presumido_limite: "Lei 9.718/1998, art. 13 (R$ 78.000.000,00)",
+    presumido_irpj: "Lei 9.249/1995, art. 15 (8% na revenda) e Lei 9.430/1996, art. 25",
+    presumido_csll: "Lei 9.249/1995, art. 20 (12% na revenda) e Lei 9.430/1996, art. 29",
+    lc224: "LC 224/2025, art. 4º, § 4º, VII e § 5º; Decreto 12.808/2025 (+10% na presunção sobre a receita acima de R$ 5 mi/ano; CSLL a partir de abr/2026)",
+    irpj: "Lei 9.249/1995, art. 3º (15%) e Lei 9.430/1996, arts. 1º e 4º (adicional de 10% acima de R$ 60 mil/trimestre)",
+    csll: "Lei 7.689/1988, art. 3º (9%)",
+    pis_cofins_cumulativo: "Lei 9.718/1998, arts. 2º, 3º e 8º; Lei 9.715/1998 (0,65% e 3%)",
+    exclusao_icms: "STF, RE 574.706 (Tema 69): ICMS destacado fora da base do PIS/COFINS",
+    pis_nc: "Lei 10.637/2002, arts. 2º e 3º (1,65%)",
+    cofins_nc: "Lei 10.833/2003, arts. 2º e 3º (7,6%)",
+    credito_sem_icms: "Lei 14.592/2023 (ICMS excluído da base do crédito de PIS/COFINS)",
+    inss: "Lei 8.212/1991, art. 22, I, II e III (20% + RAT; 20% sobre pró-labore) e contribuições a terceiros",
+    icms: "Alíquota interna e crédito médio informados pelo usuário (regra de débito e crédito do ICMS)",
+  };
+  const ANEXO_I = [[18000000n, "4,00", 0n], [36000000n, "7,30", 594000n], [72000000n, "9,50", 1386000n],
+    [180000000n, "10,70", 2250000n], [360000000n, "14,30", 8730000n], [480000000n, "19,00", 37800000n]];
+  const TETO = 480000000n, SUBLIMITE = 360000000n, LIM_PRESUMIDO = 7800000000n, LIM_LC224 = 500000000n, ADIC = 6000000n;
+  const CAMPOS = ["receita_bruta", "compras", "folha_clt", "pro_labore", "despesas_operacionais", "despesas_com_credito"];
+
+  function normalizar(e) {
+    const d = { aliquota_icms_saida: "18", credito_icms_compras: "18", rat: "2", terceiros: "5,8", adicoes_lucro_real: 0, ...e };
+    for (const k of [...CAMPOS, "adicoes_lucro_real"]) {
+      if (!Number.isSafeInteger(Number(d[k]))) throw new Error(`Valor inválido em ${k}`);
+      d[k] = BigInt(d[k]);
+    }
+    for (const k of CAMPOS) if (d[k] < 0n) throw new Error(`${k} não pode ser negativo`);
+    if (d.despesas_com_credito > d.despesas_operacionais) throw new Error("despesas com crédito não podem superar as despesas operacionais");
+    for (const k of ["aliquota_icms_saida", "credito_icms_compras", "rat", "terceiros"]) pct(d[k]);
+    return d;
+  }
+  const fechar = (r, d) => {
+    r.total = r.linhas.reduce((s, l) => s + l.valor, 0n);
+    r.lucro_liquido = d.receita_bruta - d.compras - d.despesas_operacionais - d.folha_clt - d.pro_labore - r.total;
+    return r;
+  };
+  const icmsCalc = (d) => { const deb = arred(mul(qi(d.receita_bruta), pct(d.aliquota_icms_saida))), cred = arred(mul(qi(d.compras), pct(d.credito_icms_compras))); return [deb, cred, max0(deb - cred)]; };
+  const linhaIcms = (d, alertas) => {
+    const [deb, cred, v] = icmsCalc(d);
+    if (cred > deb) alertas.push(`ICMS com saldo credor de ${brl(cred - deb)} no ano (não aproveitado na simulação).`);
+    return { tributo: "ICMS", valor: v, memoria: `débito ${brl(deb)} − crédito ${brl(cred)}`, fundamento: FUND.icms };
+  };
+  const linhaInss = (d) => {
+    const taxa = add(add(Q(20n, 100n), pct(d.rat)), pct(d.terceiros));
+    const v1 = arred(mul(qi(d.folha_clt), taxa)), v2 = arred(mul(qi(d.pro_labore), Q(20n, 100n)));
+    return { tributo: "INSS patronal", valor: v1 + v2, memoria: `folha × (20% + RAT ${d.rat}% + terceiros ${d.terceiros}%) = ${brl(v1)}; pró-labore × 20% = ${brl(v2)}`, fundamento: FUND.inss };
+  };
+
+  function simples(d) {
+    const R = d.receita_bruta;
+    if (R > TETO) return { regime: "simples_nacional", elegivel: false, motivo: `Receita acima do teto do Simples. ${FUND.simples_teto}`, linhas: [], alertas: [], total: null, lucro_liquido: null };
+    const r = { regime: "simples_nacional", elegivel: true, motivo: null, linhas: [], alertas: [] };
+    if (R === 0n) return fechar(r, d);
+    const i = ANEXO_I.findIndex((f) => R <= f[0]), [, aliqS, pd] = ANEXO_I[i];
+    const efetiva = Q(R * pct(aliqS).n - pd * pct(aliqS).d, R * pct(aliqS).d);
+    const das = dividir(R, 12).reduce((s, m) => s + arred(mul(qi(m), efetiva)), 0n);
+    const efPct = (Number(efetiva.n * 1000000n / efetiva.d) / 10000).toLocaleString("pt-BR", { maximumFractionDigits: 4 });
+    r.linhas.push({ tributo: "DAS (Anexo I)", valor: das, memoria: `${i + 1}ª faixa: (RBT12 × ${aliqS}% − ${brl(pd)}) ÷ RBT12 = ${efPct}% efetiva, mês a mês`, fundamento: `${FUND.simples_anexo1}; ${FUND.simples_cpp}` });
+    if (R > SUBLIMITE) {
+      r.alertas.push("Receita acima do sublimite de R$ 3,6 mi: ICMS recolhido fora do DAS, pelo regime normal.");
+      const l = linhaIcms(d, r.alertas); l.fundamento = FUND.simples_sublimite; r.linhas.push(l);
+    }
+    r.alertas.push("Verificar as demais vedações ao Simples (LC 123/2006, art. 17) e a segregação de receitas monofásicas ou com ST, não modeladas.");
+    return fechar(r, d);
+  }
+
+  function presumido(d, ano = 2026) {
+    const R = d.receita_bruta;
+    if (R > LIM_PRESUMIDO) return { regime: "lucro_presumido", elegivel: false, motivo: `Receita acima do limite. ${FUND.presumido_limite}`, linhas: [], alertas: [], total: null, lucro_liquido: null };
+    const r = { regime: "lucro_presumido", elegivel: true, motivo: null, linhas: [], alertas: [] };
+    const icms = linhaIcms(d, r.alertas), [deb] = icmsCalc(d), basePc = R - deb;
+    const pis = arred(mul(qi(basePc), pct("0,65"))), cofins = arred(mul(qi(basePc), pct("3")));
+    let irpj = 0n, csll = 0n, excTot = 0n; const mi = [], mc = [];
+    dividir(R, 4).forEach((rq, k) => {
+      const q = k + 1, exc = max0(rq - LIM_LC224 / 4n); excTot += exc;
+      const baseI = arred(add(mul(qi(rq - exc), pct("8")), mul(qi(exc), pct("8,8"))));
+      const ir = arred(mul(qi(baseI), pct("15"))) + arred(mul(qi(max0(baseI - ADIC)), pct("10")));
+      const acresc = !(ano === 2026 && q === 1);
+      const baseC = arred(add(mul(qi(rq - exc), pct("12")), mul(qi(exc), acresc ? pct("13,2") : pct("12"))));
+      const cs = arred(mul(qi(baseC), pct("9")));
+      irpj += ir; csll += cs; mi.push(`T${q}: base ${brl(baseI)} → ${brl(ir)}`); mc.push(`T${q}: base ${brl(baseC)} → ${brl(cs)}`);
+    });
+    const fl = excTot ? `; ${FUND.lc224}` : "";
+    if (excTot) r.alertas.push("Receita acima de R$ 5 mi/ano: acréscimo de 10% na presunção (LC 224/2025) aplicado ao excedente. Há decisões judiciais suspendendo o acréscimo para contribuintes específicos.");
+    r.linhas.push(
+      { tributo: "IRPJ", valor: irpj, memoria: mi.join("; ") + " (15% + adicional 10% acima de R$ 60 mil/trimestre)", fundamento: `${FUND.presumido_irpj}; ${FUND.irpj}${fl}` },
+      { tributo: "CSLL", valor: csll, memoria: mc.join("; ") + " (9%)", fundamento: `${FUND.presumido_csll}; ${FUND.csll}${fl}` },
+      { tributo: "PIS", valor: pis, memoria: `(receita − ICMS destacado ${brl(deb)}) × 0,65%`, fundamento: `${FUND.pis_cofins_cumulativo}; ${FUND.exclusao_icms}` },
+      { tributo: "COFINS", valor: cofins, memoria: `(receita − ICMS destacado ${brl(deb)}) × 3%`, fundamento: `${FUND.pis_cofins_cumulativo}; ${FUND.exclusao_icms}` },
+      icms, linhaInss(d));
+    return fechar(r, d);
+  }
+
+  function real(d) {
+    const R = d.receita_bruta, r = { regime: "lucro_real", elegivel: true, motivo: null, linhas: [], alertas: [] };
+    const icms = linhaIcms(d, r.alertas), [deb, credIcms] = icmsCalc(d);
+    const baseDeb = R - deb, baseCred = d.compras - credIcms + d.despesas_com_credito;
+    const pc = [["PIS", "1,65", FUND.pis_nc], ["COFINS", "7,6", FUND.cofins_nc]].map(([nome, a, f]) => {
+      const debito = arred(mul(qi(baseDeb), pct(a))), credito = arred(mul(qi(baseCred), pct(a)));
+      if (credito > debito) r.alertas.push(`${nome} com saldo credor de ${brl(credito - debito)} (não aproveitado na simulação).`);
+      return { tributo: nome, valor: max0(debito - credito), memoria: `débito ${brl(debito)} − crédito ${brl(credito)}`, fundamento: `${f}; ${FUND.exclusao_icms}; ${FUND.credito_sem_icms}` };
+    });
+    const inss = linhaInss(d);
+    const lair = R - d.compras - d.despesas_operacionais - d.folha_clt - d.pro_labore - inss.valor - icms.valor - pc[0].valor - pc[1].valor + d.adicoes_lucro_real;
+    let irpj = 0n, csll = 0n;
+    for (const lq of dividir(lair, 4)) {
+      const b = max0(lq);
+      irpj += arred(mul(qi(b), pct("15"))) + arred(mul(qi(max0(b - ADIC)), pct("10")));
+      csll += arred(mul(qi(b), pct("9")));
+    }
+    if (lair < 0n) r.alertas.push("Prejuízo fiscal no período: compensação futura limitada a 30% do lucro (não simulada).");
+    r.linhas.push(
+      { tributo: "IRPJ", valor: irpj, memoria: `Lucro antes do IR ${brl(lair)}, apurado por trimestre; 15% + adicional 10% acima de R$ 60 mil/trimestre`, fundamento: FUND.irpj },
+      { tributo: "CSLL", valor: csll, memoria: `Lucro antes do IR ${brl(lair)} × 9%, por trimestre`, fundamento: FUND.csll },
+      ...pc, icms, inss);
+    r.alertas.push("Lucro real trimestral, sem adições/exclusões além das informadas e sem compensação de prejuízos anteriores.");
+    return fechar(r, d);
+  }
+
+  const PREMISSAS = [
+    "Receita, compras e despesas distribuídas igualmente ao longo do ano (RBT12 = receita anual).",
+    "CMV igual às compras do ano (sem variação de estoque).",
+    "Somente revenda de mercadorias tributadas normalmente (sem monofásico, ST ou alíquota zero).",
+    "Arredondamento ao centavo, meio-para-cima, em cada tributo.",
+    "FGTS e demais custos iguais em todos os regimes foram desconsiderados.",
+  ];
+  function comparar(entrada, ano = 2026) {
+    if (ano !== 2026) throw new Error("Simulação disponível para 2026 (tributos em vigor).");
+    const d = normalizar(entrada), resultados = [simples(d), presumido(d, ano), real(d)];
+    const eleg = resultados.filter((x) => x.elegivel);
+    const menor = eleg.length ? eleg.reduce((a, b) => (b.total < a.total ? b : a)) : null;
+    return { ano, resultados, menor_carga: menor ? menor.regime : null, premissas: PREMISSAS, receita: d.receita_bruta };
+  }
+
+  const FUND_F = {
+    lucro_real: "Lei 10.637/2002 e Lei 10.833/2003, art. 3º; Lei 14.592/2023",
+    lucro_presumido: "Lei 9.718/1998 (PIS/COFINS cumulativo, sem crédito)",
+    simples_nacional: "LC 123/2006, art. 23 (optante não apropria créditos)",
+  };
+  function custoEfetivo(preco, creditoIcms, regime) {
+    const p = BigInt(preco); if (p < 0n) throw new Error("preço não pode ser negativo");
+    if (!FUND_F[regime]) throw new Error("regime do comprador inválido");
+    let icms = 0n, pis = 0n, cofins = 0n;
+    if (regime !== "simples_nacional") icms = arred(mul(qi(p), pct(creditoIcms)));
+    if (regime === "lucro_real") { pis = arred(mul(qi(p - icms), pct("1,65"))); cofins = arred(mul(qi(p - icms), pct("7,6"))); }
+    return { preco: p, credito_icms: icms, credito_pis: pis, credito_cofins: cofins, custo: p - icms - pis - cofins, fundamento: FUND_F[regime] };
+  }
+  function compararFornecedores(a, b, regime) {
+    const ca = custoEfetivo(a.preco, a.credito_icms, regime), cb = custoEfetivo(b.preco, b.credito_icms, regime);
+    const melhor = ca.custo < cb.custo ? "a" : cb.custo < ca.custo ? "b" : "empate";
+    return { a: ca, b: cb, melhor, diferenca: ca.custo > cb.custo ? ca.custo - cb.custo : cb.custo - ca.custo };
+  }
+
+  const FR_ICMS = { 2026: [1n, 1n], 2027: [1n, 1n], 2028: [1n, 1n], 2029: [9n, 10n], 2030: [8n, 10n], 2031: [7n, 10n], 2032: [6n, 10n], 2033: [0n, 1n] };
+  function calendario(icms2026, pisCofins2026) {
+    const out = [];
+    for (let ano = 2026; ano <= 2033; ano++) {
+      const [n, dd] = FR_ICMS[ano], fr = Number(n * 100n / dd);
+      let cbs, ibs, obs, fund;
+      if (ano === 2026) { cbs = "0,9% (teste)"; ibs = "0,1% (teste)"; obs = "Destaque em nota; recolhimento dispensado para quem cumpre as obrigações acessórias."; fund = "LC 214/2025, arts. 343 e 348, § 1º"; }
+      else if (ano <= 2028) { cbs = "Alíquota de referência (a definir) − 0,1 p.p."; ibs = "0,1% (0,05% estadual + 0,05% municipal)"; obs = "PIS e COFINS extintos; IPI a zero (exceto ZFM); Imposto Seletivo em vigor."; fund = "LC 214/2025, arts. 344, 346 e 347; EC 132/2023"; }
+      else if (ano <= 2032) { cbs = "Alíquota de referência (a definir)"; ibs = `${(ano - 2028) * 10}% da alíquota de referência`; obs = `ICMS e ISS a ${fr}% das alíquotas atuais.`; fund = "LC 214/2025, arts. 361 a 364, 501 e 508"; }
+      else { cbs = "Alíquota de referência (a definir)"; ibs = "Integral"; obs = "ICMS e ISS extintos; modelo novo em vigor pleno."; fund = "EC 132/2023; LC 214/2025"; }
+      out.push({ ano, pis_cofins: ano === 2026 ? BigInt(pisCofins2026) : 0n, icms_fracao: `${fr}%`, icms: arred(Q(BigInt(icms2026) * n, dd)), cbs, ibs, cbs_ibs_valor: null, observacao: obs, fundamento: fund });
+    }
+    return out;
+  }
+
+  return { comparar, compararFornecedores, custoEfetivo, calendario, brl, _interno: { pct, arred, dividir } };
+})();
+
+
+</script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const TIPO = { efd_icms_ipi: "EFD ICMS/IPI", efd_contribuicoes: "EFD-Contribuições", ecd: "ECD", ecf: "ECF", desconhecido: "Não identificado" };
+const STATUS = { identificado: ["Identificado", "ok"], com_pendencias: ["Com pendências", "warn"], erro: ["Não identificado", "err"] };
+const FUTURAS = [["Diagnósticos concluídos", 4], ["Oportunidades tributárias", 4], ["Créditos potenciais de estoque", 5], ["Alertas legislativos", 6], ["Economia tributária estimada", 8], ["Planejamentos em andamento", 8]];
+const dataBR = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : "—");
+const quando = (iso) => { try { return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }); } catch { return iso || ""; } };
+const mb = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+let db = null, empresas = [], arquivos = [], carregou = { e: false, a: false };
+
+function estado(msg, erro = false) { const el = $("#estado"); el.hidden = !msg; el.textContent = msg || ""; el.className = "aviso" + (erro ? " err" : ""); }
+function erroDb(e) {
+  const c = e && e.code;
+  if (c === "quota_exceeded") return "O espaço de armazenamento desta página está cheio. Remova registros antigos de arquivos.";
+  if (c === "invalid_argument") return "Você não tem permissão para gravar nesta página (somente o dono e editores).";
+  if (c === "resource_exhausted") return "Muitas operações seguidas. Aguarde alguns segundos e tente de novo.";
+  return "Não foi possível gravar agora. Tente novamente em instantes.";
+}
+
+/* ---------- navegação ---------- */
+function rota() {
+  const v = ["painel", "simulacoes", "empresas", "arquivos"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "painel";
+  for (const s of ["painel", "simulacoes", "empresas", "arquivos"]) $("#v-" + s).hidden = s !== v;
+  if (v === "simulacoes") renderSim();
+  document.querySelectorAll("nav a").forEach((a) => (a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+}
+addEventListener("hashchange", rota);
+
+/* ---------- regras derivadas ---------- */
+const empresaDe = (cnpj) => (cnpj ? empresas.find((e) => e.raiz === cnpj.slice(0, 8)) : null);
+function vigentes() { // escrituração vigente: o arquivo mais recente do mesmo tipo/CNPJ/período
+  const m = new Map();
+  for (const a of arquivos) {
+    if (!a.cnpj || !a.data_inicial || !a.data_final || a.tipo === "desconhecido") continue;
+    const k = [a.tipo, a.cnpj, a.data_inicial, a.data_final].join("|");
+    if (!m.has(k) || m.get(k).importado_em < a.importado_em) m.set(k, a);
+  }
+  return new Set([...m.values()].map((a) => a.sha256));
+}
+
+/* ---------- render ---------- */
+function render() {
+  const pend = arquivos.filter((a) => a.status === "com_pendencias").length;
+  const proc = arquivos.filter((a) => a.status !== "erro").length;
+  $("#titulo-painel").textContent = arquivos.length
+    ? `${arquivos.length} arquivo${arquivos.length > 1 ? "s" : ""} de ${empresas.length} empresa${empresas.length === 1 ? "" : "s"} · ${pend ? pend + " com pendências" : "nenhuma pendência"}`
+    : "Painel";
+  const reais = [["Empresas cadastradas", empresas.length], ["Arquivos importados", arquivos.length], ["Processamentos realizados", proc], ["Arquivos com pendências", pend]];
+  $("#metricas").innerHTML = reais.map(([l, v]) => `<div class="met"><div class="lab">${l}</div><div class="num">${v}</div></div>`).join("")
+    + FUTURAS.map(([l, f]) => `<div class="met futura"><div class="lab">${l}</div><div class="num">Disponível a partir da Fase ${f}</div></div>`).join("");
+  const cont = {}; for (const a of arquivos) cont[a.tipo] = (cont[a.tipo] || 0) + 1;
+  const mx = Math.max(1, ...Object.values(cont));
+  $("#por-tipo").innerHTML = Object.keys(cont).length
+    ? Object.entries(cont).sort((x, y) => y[1] - x[1]).map(([t, n]) => `<div class="barra"><span>${esc(TIPO[t] || t)}</span><span class="t"><i style="width:${(n / mx) * 100}%"></i></span><b>${n}</b></div>`).join("")
+    : `<div class="vazio">Nenhum arquivo importado ainda. <a href="#arquivos">Importar</a></div>`;
+  $("#ultimas").innerHTML = arquivos.length
+    ? arquivos.slice(0, 6).map((a) => { const [r, c] = STATUS[a.status] || ["—", "neu"]; return `<div class="barra" style="grid-template-columns:minmax(0,1fr) auto"><span style="overflow-wrap:anywhere"><b style="text-align:left;font-weight:500">${esc(a.nome_original)}</b><br><span class="mut">${esc(TIPO[a.tipo] || a.tipo)} · ${quando(a.importado_em)}</span></span><span class="tag ${c}">${r}</span></div>`; }).join("")
+    : `<div class="vazio">—</div>`;
+
+  // empresas
+  const opts = empresas.map((e) => `<option value="${esc(e.raiz)}">${esc(e.razao_social)}</option>`).join("");
+  for (const [sel, primeira] of [["#s-emp", "Empresa do CNPJ do arquivo (automático)"], ["#filtro", "Todas as empresas"]]) {
+    const v = $(sel).value; $(sel).innerHTML = `<option value="">${primeira}</option>` + opts; $(sel).value = empresas.some((e) => e.raiz === v) ? v : "";
+  }
+  $("#t-empresas").innerHTML = empresas.length ? empresas.map((e) => {
+    const arqs = arquivos.filter((a) => a.cnpj && a.cnpj.startsWith(e.raiz));
+    const porTipo = {}; for (const a of arqs) porTipo[a.tipo] = (porTipo[a.tipo] || 0) + 1;
+    return `<tr><td><b style="font-weight:500">${esc(e.razao_social)}</b>${e.nome_fantasia ? `<br><span class="mut">${esc(e.nome_fantasia)}</span>` : ""}<br><span class="tag neu" title="Cadastro sem consulta a fonte oficial">${e.fonte === "arquivo_sped" ? "Do arquivo SPED" : "Manual"} · não confirmado</span></td>
+      <td class="mono">${esc(Nucleo.formatarCnpj(e.raiz))}</td>
+      <td>${(e.estabelecimentos || []).map((s) => `<div class="mono">${esc(Nucleo.formatarCnpj(s.cnpj))} ${s.matriz ? "matriz" : "filial"} ${esc(s.uf || "")}</div>`).join("")}
+        <form class="acoes f-est" data-raiz="${esc(e.raiz)}" novalidate><input aria-label="CNPJ do novo estabelecimento" placeholder="CNPJ da filial" style="max-width:220px;min-height:36px;padding:6px 10px;font-size:14px"><button type="submit" class="sec">Adicionar</button></form></td>
+      <td>${arqs.length ? Object.entries(porTipo).map(([t, n]) => `<div>${esc(TIPO[t] || t)}: ${n}</div>`).join("") : '<span class="mut">nenhum</span>'}</td>
+      <td><div class="acoes"><button type="button" class="perigo b-rem-emp" data-raiz="${esc(e.raiz)}">Remover</button></div></td></tr>`;
+  }).join("") : `<tr><td colspan="5" class="vazio">Nenhuma empresa cadastrada.</td></tr>`;
+
+  // arquivos
+  const vig = vigentes(), f = $("#filtro").value;
+  const lista = arquivos.filter((a) => !f || (a.cnpj && a.cnpj.startsWith(f)));
+  $("#t-arquivos").innerHTML = lista.length ? lista.map((a) => {
+    const [r, c] = STATUS[a.status] || ["—", "neu"], emp = empresaDe(a.cnpj);
+    const sit = a.tipo !== "desconhecido" && a.cnpj ? (vig.has(a.sha256) ? `<span class="tag ok">vigente</span>` : `<span class="tag neu">substituída</span>`) : "";
+    const pend = (a.pendencias || []).length ? `<details><summary>${a.pendencias.length} pendência(s)</summary><ul>${a.pendencias.map((p) => `<li><span class="mono">${esc(p.codigo)}</span> — ${esc(p.mensagem)}${p.linha ? ` (linha ${esc(p.linha)})` : ""}</li>`).join("")}</ul></details>` : "";
+    const semEmp = a.cnpj && !emp ? `<div class="acoes"><button type="button" class="sec b-cad-arq" data-sha="${esc(a.sha256)}">Cadastrar empresa deste arquivo</button></div>` : "";
+    return `<tr><td><b style="font-weight:500">${esc(a.nome_original)}</b><br><span class="mut">${esc(a.total_linhas)} linhas · ${mb(a.tamanho_bytes || 0)} · ${quando(a.importado_em)}</span><br><span class="mono mut" title="SHA-256">${esc(String(a.sha256).slice(0, 16))}…</span></td>
+      <td>${esc(TIPO[a.tipo] || a.tipo)}${a.versao_leiaute ? `<br><span class="mut">leiaute ${esc(a.versao_leiaute)}${a.finalidade ? " · " + esc(a.finalidade) : ""}</span>` : ""}</td>
+      <td><span class="mono">${esc(Nucleo.formatarCnpj(a.cnpj))}</span>${emp ? `<br><span class="mut">${esc(emp.razao_social)}</span>` : a.nome ? `<br><span class="mut">${esc(a.nome)}</span>` : ""}${semEmp}</td>
+      <td style="white-space:nowrap">${dataBR(a.data_inicial)} a ${dataBR(a.data_final)}</td>
+      <td><span class="tag ${c}">${r}</span> ${sit}${pend}<div class="acoes"><button type="button" class="perigo b-rem-arq" data-sha="${esc(a.sha256)}">Remover registro</button></div></td></tr>`;
+  }).join("") : `<tr><td colspan="5" class="vazio">${arquivos.length ? "Nenhum arquivo desta empresa." : "Nenhum arquivo importado."}</td></tr>`;
+}
+
+/* ---------- gravação ---------- */
+async function salvarEmpresa(dados) {
+  if (empresas.some((e) => e.raiz === dados.raiz)) throw new Error("Já existe empresa com esta raiz de CNPJ.");
+  await db.doc("empresas/" + dados.raiz).set(dados);
+}
+$("#f-empresa").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const msg = $("#msg-empresa"), razao = $("#e-razao").value.trim(), uf = $("#e-uf").value.trim().toUpperCase();
+  let cnpj;
+  try { cnpj = Nucleo.validarCnpj($("#e-cnpj").value); } catch (e) { msg.textContent = "CNPJ inválido: " + e.message; return; }
+  if (razao.length < 2) { msg.textContent = "Informe a razão social."; return; }
+  if (uf && !/^[A-Z]{2}$/.test(uf)) { msg.textContent = "UF deve ter duas letras."; return; }
+  $("#b-empresa").disabled = true;
+  try {
+    await salvarEmpresa({ raiz: cnpj.slice(0, 8), razao_social: razao, nome_fantasia: $("#e-fant").value.trim() || null, fonte: "manual", confianca: "nao_confirmado", criado_em: new Date().toISOString(), estabelecimentos: [{ cnpj, uf: uf || null, matriz: cnpj.slice(8, 12) === "0001" }] });
+    $("#f-empresa").reset(); msg.textContent = "Empresa cadastrada.";
+  } catch (e) { msg.textContent = e.message && !e.code ? e.message : erroDb(e); }
+  $("#b-empresa").disabled = false;
+});
+document.addEventListener("submit", async (ev) => {
+  const f = ev.target.closest(".f-est"); if (!f) return; ev.preventDefault();
+  const e = empresas.find((x) => x.raiz === f.dataset.raiz), inp = f.querySelector("input"), btn = f.querySelector("button");
+  let cnpj; try { cnpj = Nucleo.validarCnpj(inp.value); } catch (err) { inp.setCustomValidity(err.message); inp.reportValidity(); inp.setCustomValidity(""); return; }
+  if (cnpj.slice(0, 8) !== e.raiz) { inp.setCustomValidity("CNPJ não pertence à raiz desta empresa"); inp.reportValidity(); inp.setCustomValidity(""); return; }
+  if ((e.estabelecimentos || []).some((s) => s.cnpj === cnpj)) { inp.value = ""; return; }
+  btn.disabled = true;
+  try { await db.doc("empresas/" + e.raiz).update({ estabelecimentos: [...(e.estabelecimentos || []), { cnpj, uf: null, matriz: cnpj.slice(8, 12) === "0001" }] }); }
+  catch (err) { estado(erroDb(err), true); }
+  btn.disabled = false;
+});
+function confirmar2(btn, acao) { // dois cliques: o primeiro arma, o segundo executa
+  if (btn.dataset.armado) return acao();
+  btn.dataset.armado = "1"; const t = btn.textContent; btn.textContent = "Confirmar";
+  setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armado; btn.textContent = t; } }, 4000);
+}
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.classList.contains("b-rem-emp")) confirmar2(b, async () => { b.disabled = true; try { await db.doc("empresas/" + b.dataset.raiz).delete(); } catch (e) { estado(erroDb(e), true); } });
+  if (b.classList.contains("b-rem-arq")) confirmar2(b, async () => { b.disabled = true; try { await db.doc("arquivos/" + b.dataset.sha).delete(); } catch (e) { estado(erroDb(e), true); } });
+  if (b.classList.contains("b-cad-arq")) {
+    const a = arquivos.find((x) => x.sha256 === b.dataset.sha); if (!a) return; b.disabled = true;
+    try { await salvarEmpresa({ raiz: a.cnpj.slice(0, 8), razao_social: a.nome || "Empresa " + a.cnpj.slice(0, 8), nome_fantasia: null, fonte: "arquivo_sped", confianca: "nao_confirmado", criado_em: new Date().toISOString(), estabelecimentos: [{ cnpj: a.cnpj, uf: a.uf || null, matriz: a.cnpj.slice(8, 12) === "0001" }] }); }
+    catch (e) { estado(e.code ? erroDb(e) : e.message, true); b.disabled = false; }
+  }
+  if (b.id === "b-escolher") $("#i-arq").click();
+});
+
+/* ---------- importação ---------- */
+async function importar(arquivo) {
+  const box = document.createElement("div");
+  box.innerHTML = `<div><b style="font-weight:500"></b> <span class="mut"></span></div><div class="prog"><i></i></div>`;
+  box.querySelector("b").textContent = arquivo.name;
+  const info = box.querySelector(".mut"), barra = box.querySelector("i");
+  $("#imp").prepend(box);
+  const fim = (txt, cls) => { box.querySelector(".prog").remove(); info.innerHTML = `<span class="tag ${cls}">${esc(txt)}</span>`; };
+  try {
+    const h = Sha256.criar(), det = Nucleo.criarDetector(), leitor = arquivo.stream().getReader();
+    let lidos = 0, ultimo = 0;
+    for (;;) {
+      const { done, value } = await leitor.read(); if (done) break;
+      h.atualizar(value); det.adicionar(value); lidos += value.length;
+      if (lidos - ultimo > 4 * 1048576 || lidos === arquivo.size) { ultimo = lidos; barra.style.width = `${(lidos / Math.max(1, arquivo.size)) * 100}%`; info.textContent = `lendo ${mb(lidos)} de ${mb(arquivo.size)}`; await new Promise((r) => setTimeout(r)); }
+    }
+    const r = det.finalizar(), sha = h.hex();
+    const ja = await db.doc("arquivos/" + sha).get();
+    if (ja.exists) return fim(`Já importado em ${quando(ja.data().importado_em)} — ignorado`, "neu");
+    const alvo = $("#s-emp").value;
+    if (alvo && r.cnpj && r.cnpj.slice(0, 8) !== alvo) return fim(`CNPJ do arquivo (${Nucleo.formatarCnpj(r.cnpj)}) não pertence à empresa escolhida — não importado`, "err");
+    const status = r.tipo === "desconhecido" ? "erro" : r.pendencias.length ? "com_pendencias" : "identificado";
+    await db.doc("arquivos/" + sha).set({ ...r, sha256: sha, nome_original: arquivo.name.slice(0, 300), status, importado_em: new Date().toISOString(), versao_detector: "0.1.1" });
+    const [rot, cls] = STATUS[status];
+    fim(`${rot}${r.pendencias.length ? ` · ${r.pendencias.length} pendência(s)` : ""}${r.tipo !== "desconhecido" ? " · " + TIPO[r.tipo] : ""}`, cls);
+  } catch (e) { fim(e && e.code ? erroDb(e) : "Falha ao ler o arquivo: " + (e && e.message ? e.message : e), "err"); }
+}
+async function importarLista(files) {
+  if (!db) { estado("O armazenamento não está disponível nesta visualização. Abra a página pelo claude.ai, com sua conta.", true); return; }
+  for (const f of files) await importar(f); // um de cada vez: arquivos grandes não disputam memória
+}
+$("#i-arq").addEventListener("change", (e) => { importarLista([...e.target.files]); e.target.value = ""; });
+const drop = $("#drop");
+["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("on"); }));
+["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("on"); }));
+drop.addEventListener("drop", (e) => importarLista([...e.dataTransfer.files]));
+$("#filtro").addEventListener("change", render);
+
+
+/* ---------- simulações ---------- */
+const NOME_REG = { simples_nacional: "Simples Nacional", lucro_presumido: "Lucro Presumido", lucro_real: "Lucro Real" };
+const CAMPOS_SIM = [
+  ["receita_bruta", "Receita bruta anual", "brl"], ["compras", "Compras de mercadorias no ano", "brl"],
+  ["folha_clt", "Folha de salários (CLT)", "brl"], ["pro_labore", "Pró-labore", "brl"],
+  ["despesas_operacionais", "Despesas operacionais", "brl"], ["despesas_com_credito", "…das quais geram crédito de PIS/COFINS", "brl"],
+  ["aliquota_icms_saida", "ICMS nas vendas (%)", "pct"], ["credito_icms_compras", "Crédito médio de ICMS nas compras (%)", "pct"],
+  ["rat", "RAT (%)", "pct"], ["terceiros", "Terceiros (%)", "pct"],
+];
+const PRESETS = {
+  demo: { receita_bruta: 300000000, compras: 165000000, folha_clt: 36000000, pro_labore: 12000000, despesas_operacionais: 25000000, despesas_com_credito: 15000000, aliquota_icms_saida: "18", credito_icms_compras: "18", rat: "2", terceiros: "5,8" },
+  sublimite: { receita_bruta: 420000000, compras: 231000000, folha_clt: 48000000, pro_labore: 12000000, despesas_operacionais: 32000000, despesas_com_credito: 18000000, aliquota_icms_saida: "18", credito_icms_compras: "18", rat: "2", terceiros: "5,8" },
+  lc224: { receita_bruta: 600000000, compras: 330000000, folha_clt: 66000000, pro_labore: 18000000, despesas_operacionais: 45000000, despesas_com_credito: 25000000, aliquota_icms_saida: "18", credito_icms_compras: "18", rat: "2", terceiros: "5,8" },
+};
+const FORN_PADRAO = { a_nome: "Distribuidora (regime normal)", a_preco: 10000, a_icms: "18", b_nome: "Fabricante (Simples Nacional)", b_preco: 9200, b_icms: "3" };
+let sim = { ...PRESETS.demo }, forn = { ...FORN_PADRAO }, ultimo = null, timerSalvar = null;
+const brl = (c) => (c === null || c === undefined ? "—" : (Number(c) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }));
+const brlCampo = (c) => (Number(c) / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function lerBRL(t) {
+  const s = String(t).replace(/[R$\s]/g, "").replace(/\./g, "").replace(",", ".");
+  if (!/^\d+(\.\d{0,2})?$/.test(s)) return null;
+  const [i, f = ""] = s.split("."); const v = Number(i) * 100 + Number((f + "00").slice(0, 2));
+  return Number.isSafeInteger(v) ? v : null;
+}
+const lerPct = (t) => { const s = String(t).trim().replace(".", ","); return /^\d{1,3}(,\d{1,4})?$/.test(s) ? s : null; };
+const pctFmt = (n, d) => (d ? `${((Number(n) / Number(d)) * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%` : "—");
+
+function montarForm() {
+  $("#f-sim").innerHTML = CAMPOS_SIM.map(([k, rot, t]) => `<div><label for="s-${k}">${rot}</label><input id="s-${k}" data-k="${k}" data-t="${t}" inputmode="decimal" autocomplete="off"></div>`).join("");
+  $("#f-forn").innerHTML = `
+    <div><label for="fa-nome">Fornecedor A</label><input id="fa-nome" data-f="a_nome" maxlength="60"></div>
+    <div><label for="fa-preco">Preço A (R$)</label><input id="fa-preco" data-f="a_preco" data-t="brl" inputmode="decimal"></div>
+    <div><label for="fa-icms">Crédito de ICMS na nota A (%)</label><input id="fa-icms" data-f="a_icms" data-t="pct" inputmode="decimal"></div>
+    <div><label for="fb-nome">Fornecedor B</label><input id="fb-nome" data-f="b_nome" maxlength="60"></div>
+    <div><label for="fb-preco">Preço B (R$)</label><input id="fb-preco" data-f="b_preco" data-t="brl" inputmode="decimal"></div>
+    <div><label for="fb-icms">Crédito de ICMS na nota B (%)</label><input id="fb-icms" data-f="b_icms" data-t="pct" inputmode="decimal"></div>`;
+  preencher();
+}
+function preencher() {
+  for (const [k, , t] of CAMPOS_SIM) $("#s-" + k).value = t === "brl" ? brlCampo(sim[k]) : sim[k];
+  for (const el of document.querySelectorAll("#f-forn input")) { const k = el.dataset.f; el.value = el.dataset.t === "brl" ? brlCampo(forn[k]) : forn[k]; }
+}
+function lerForm() {
+  const novo = { ...sim }, erros = [];
+  for (const [k, rot, t] of CAMPOS_SIM) {
+    const el = $("#s-" + k), v = t === "brl" ? lerBRL(el.value) : lerPct(el.value);
+    el.toggleAttribute("aria-invalid", v === null);
+    if (v === null) erros.push(rot); else novo[k] = v;
+  }
+  const nf = { ...forn };
+  for (const el of document.querySelectorAll("#f-forn input")) {
+    const k = el.dataset.f, v = el.dataset.t === "brl" ? lerBRL(el.value) : el.dataset.t === "pct" ? lerPct(el.value) : el.value.trim() || "—";
+    el.toggleAttribute("aria-invalid", v === null);
+    if (v === null) erros.push(el.previousElementSibling.textContent); else nf[k] = v;
+  }
+  return { novo, nf, erros };
+}
+
+function renderSim() {
+  let res;
+  try { res = Simulacao.comparar(sim); $("#sim-msg").textContent = ""; }
+  catch (e) { $("#sim-msg").textContent = "Não foi possível simular: " + e.message; return; }
+  ultimo = res;
+  const R = res.receita, eleg = res.resultados.filter((r) => r.elegivel);
+  const mx = Math.max(1, ...eleg.map((r) => Number(r.total)));
+  const melhor = res.resultados.find((r) => r.regime === res.menor_carga);
+  const ord = [...eleg].sort((a, b) => (a.total < b.total ? -1 : 1));
+  $("#sim-titulo").textContent = melhor
+    ? `${NOME_REG[melhor.regime]} tem a menor carga: ${brl(melhor.total)} (${pctFmt(melhor.total, R)} da receita)`
+    : "Nenhum regime disponível para esses dados";
+  $("#sim-lede").textContent = ord.length > 1
+    ? `${ord.slice(1).map((r) => `${brl(r.total - ord[0].total)} a menos que o ${NOME_REG[r.regime]}`).join(" e ")}. Menor carga não é recomendação automática: confira as restrições e premissas abaixo antes de decidir.`
+    : "";
+  $("#sim-barras").innerHTML = res.resultados.map((r) => r.elegivel
+    ? `<div class="reg${r.regime === res.menor_carga ? " melhor" : ""}"><div class="nome">${NOME_REG[r.regime]}<small>lucro líquido ${brl(r.lucro_liquido)}</small></div><div class="t"><i style="width:${(Number(r.total) / mx) * 100}%"></i></div><div class="v">${brl(r.total)}<small>${pctFmt(r.total, R)} da receita</small></div></div>`
+    : `<div class="reg inel"><div class="nome">${NOME_REG[r.regime]}<small>não permitido</small></div><div class="t"></div><div class="v" style="font-size:14px;font-weight:600">${esc(r.motivo.split(".")[0])}</div></div>`).join("");
+  // tabela tributo × regime
+  const tribs = [...new Set(res.resultados.flatMap((r) => r.linhas.map((l) => l.tributo)))];
+  const val = (r, t) => { const l = r.linhas.find((x) => x.tributo === t); return r.elegivel ? (l ? brl(l.valor) : "—") : "—"; };
+  $("#sim-tabela").innerHTML = `<thead><tr><th>Tributo</th>${res.resultados.map((r) => `<th class="n">${NOME_REG[r.regime]}</th>`).join("")}</tr></thead><tbody>`
+    + tribs.map((t) => `<tr><td>${esc(t)}</td>${res.resultados.map((r) => `<td class="n">${val(r, t)}</td>`).join("")}</tr>`).join("")
+    + `<tr class="tot"><td>Total de tributos</td>${res.resultados.map((r) => `<td class="n">${brl(r.total)}</td>`).join("")}</tr>`
+    + `<tr><td>Carga sobre a receita</td>${res.resultados.map((r) => `<td class="n">${r.elegivel ? pctFmt(r.total, R) : "—"}</td>`).join("")}</tr>`
+    + `<tr><td>Lucro líquido</td>${res.resultados.map((r) => `<td class="n">${brl(r.lucro_liquido)}</td>`).join("")}</tr>`
+    + `<tr><td>Margem líquida</td>${res.resultados.map((r) => `<td class="n">${r.elegivel ? pctFmt(r.lucro_liquido, R) : "—"}</td>`).join("")}</tr></tbody>`;
+  $("#sim-detalhes").innerHTML = res.resultados.map((r) => `<details><summary>${NOME_REG[r.regime]}: memória de cálculo e fundamento legal</summary>${r.elegivel
+    ? `<ul>${r.linhas.map((l) => `<li><b>${esc(l.tributo)} ${brl(l.valor)}</b> — ${esc(l.memoria)}<br><span class="mut">${esc(l.fundamento)}</span></li>`).join("")}</ul>${r.alertas.length ? `<ul>${r.alertas.map((a) => `<li class="mut">${esc(a)}</li>`).join("")}</ul>` : ""}`
+    : `<p class="mut">${esc(r.motivo)}</p>`}</details>`).join("");
+  $("#sim-premissas").innerHTML = res.premissas.map((p) => `<li>${esc(p)}</li>`).join("");
+  const avisos = res.resultados.flatMap((r) => r.alertas.filter((a) => /LC 224|sublimite/.test(a)));
+  $("#sim-alerta-geral").innerHTML = avisos.map((a) => `<div class="nota">${esc(a)}</div>`).join("");
+  renderForn(); renderReforma();
+}
+function renderForn() {
+  const a = { preco: forn.a_preco, credito_icms: forn.a_icms }, b = { preco: forn.b_preco, credito_icms: forn.b_icms };
+  const linhas = Object.keys(NOME_REG).map((reg) => { try { return [reg, Simulacao.compararFornecedores(a, b, reg)]; } catch { return [reg, null]; } });
+  $("#forn-tabela").innerHTML = `<thead><tr><th>Se a empresa compradora for do</th><th class="n">Custo efetivo · ${esc(forn.a_nome)}</th><th class="n">Custo efetivo · ${esc(forn.b_nome)}</th><th>Compensa comprar de</th></tr></thead><tbody>`
+    + linhas.map(([reg, r]) => r ? `<tr><td>${NOME_REG[reg]}${reg === (ultimo && ultimo.menor_carga) ? ' <span class="tag ok">menor carga</span>' : ""}</td><td class="n">${brl(r.a.custo)}</td><td class="n">${brl(r.b.custo)}</td><td><b>${r.melhor === "empate" ? "Empate" : esc(r.melhor === "a" ? forn.a_nome : forn.b_nome)}</b>${r.melhor !== "empate" ? ` <span class="mut">(${brl(r.diferenca)} a menos por unidade)</span>` : ""}</td></tr>` : "").join("") + "</tbody>";
+  $("#forn-fund").textContent = "Fundamentos: Lucro Real — Leis 10.637/2002 e 10.833/2003, art. 3º, e Lei 14.592/2023 (crédito de PIS/COFINS sobre o valor sem ICMS, inclusive de fornecedor do Simples); Lucro Presumido — Lei 9.718/1998 (sem crédito de PIS/COFINS); Simples — LC 123/2006, art. 23 (sem créditos); fornecedor do Simples — crédito de ICMS pelo percentual informado na nota (LC 123/2006, art. 23, § 1º).";
+}
+function renderReforma() {
+  if (!ultimo) return;
+  const reg = $("#ref-reg").value, r = ultimo.resultados.find((x) => x.regime === reg);
+  const v = (t) => { const l = r && r.elegivel ? r.linhas.find((x) => x.tributo === t) : null; return l ? l.valor : null; };
+  const icms = v("ICMS"), pc = v("PIS") !== null ? v("PIS") + v("COFINS") : null;
+  const semValores = !r || !r.elegivel || (reg === "simples_nacional");
+  const cal = Simulacao.calendario(icms ?? 0n, pc ?? 0n);
+  $("#ref-tabela").innerHTML = `<thead><tr><th>Ano</th><th class="n">PIS + COFINS</th><th class="n">ICMS</th><th>CBS</th><th>IBS</th><th>O que muda</th></tr></thead><tbody>`
+    + cal.map((c) => `<tr><td><b>${c.ano}</b></td><td class="n">${semValores ? "—" : brl(c.pis_cofins)}</td><td class="n">${semValores || icms === null ? "—" : `${brl(c.icms)} <span class="mut">(${c.icms_fracao})</span>`}</td><td>${esc(c.cbs)}</td><td>${esc(c.ibs)}</td><td>${esc(c.observacao)}<br><span class="mut">${esc(c.fundamento)}</span></td></tr>`).join("") + "</tbody>";
+  $("#ref-tabela").closest(".secao").querySelector(".nota").textContent = reg === "simples_nacional"
+    ? "No Simples, PIS, COFINS e (até o sublimite) ICMS estão dentro do DAS. A LC 214/2025 alterou os anexos da LC 123 para 2027 em diante, e a opção pelo regime regular de IBS/CBS muda a conta: por isso não há valores em R$ para o Simples nesta tabela."
+    : (!r || !r.elegivel) ? "Este regime não é permitido para os dados informados."
+    : "Os valores de CBS e IBS dependem das alíquotas de referência, que ainda não foram fixadas. Pela decisão de usar só lei firme, eles não são estimados aqui. O que aparece em R$ é o que a lei já define, aplicado aos tributos atuais desta empresa, com as mesmas operações de 2026.";
+}
+async function salvarSim() {
+  if (!db) return;
+  try { await db.doc("simulacoes/entrada").set({ sim, forn, atualizado_em: new Date().toISOString() }); }
+  catch (e) { $("#sim-msg").textContent = erroDb(e); }
+}
+function aoEditar() {
+  const { novo, nf, erros } = lerForm();
+  sim = novo; forn = nf;
+  if (erros.length) { $("#sim-msg").textContent = "Confira: " + erros.join(", ") + "."; return; }
+  renderSim();
+  clearTimeout(timerSalvar); timerSalvar = setTimeout(salvarSim, 1500);
+}
+montarForm();
+$("#f-sim").addEventListener("input", aoEditar);
+$("#f-forn").addEventListener("input", aoEditar);
+for (const f of ["#f-sim", "#f-forn"]) $(f).addEventListener("submit", (e) => e.preventDefault());
+$("#ref-reg").addEventListener("change", renderReforma);
+document.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
+  sim = { ...PRESETS[b.dataset.preset] }; preencher(); renderSim();
+  document.querySelectorAll("[data-preset]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  clearTimeout(timerSalvar); timerSalvar = setTimeout(salvarSim, 800);
+}));
+
+/* ---------- conexão ---------- */
+render(); rota();
+(async () => {
+  for (let i = 0; i < 50 && !(window.claude && window.claude.use); i++) await new Promise((r) => setTimeout(r, 100));
+  try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch { db = null; }
+  if (!db) { estado("O armazenamento não está disponível nesta visualização. Abra a página pelo claude.ai, com sua conta, para cadastrar e importar.", true); return; }
+  const timer = setTimeout(() => estado("Os dados ainda não carregaram. Verifique a conexão; a página continua tentando."), 10000);
+  const pronto = () => { if (carregou.e && carregou.a) { clearTimeout(timer); estado(""); } };
+  const falha = (e) => { clearTimeout(timer); estado(e && e.code === "revoked" ? "Acesso a esta página foi alterado. Recarregue." : "Não foi possível carregar os dados.", true); };
+  db.collection("empresas").orderBy("razao_social").onSnapshot((s) => { empresas = s.docs.map((d) => d.data()); if (!s.metadata.fromCache) carregou.e = true; pronto(); render(); }, falha);
+  db.doc("simulacoes/entrada").get().then((snap) => {
+    if (!snap.exists) return;
+    const d = snap.data();
+    if (d.sim) sim = { ...sim, ...d.sim };
+    if (d.forn) forn = { ...forn, ...d.forn };
+    preencher(); if (!$("#v-simulacoes").hidden) renderSim();
+  }).catch(() => {});
+  db.collection("arquivos").orderBy("importado_em", "desc").limit(1000).onSnapshot((s) => { arquivos = s.docs.map((d) => d.data()); if (!s.metadata.fromCache) carregou.a = true; pronto(); render(); }, falha);
+})();
+}
+</script>
+</body>
+</html>

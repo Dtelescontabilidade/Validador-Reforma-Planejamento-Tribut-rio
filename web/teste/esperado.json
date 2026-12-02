@@ -1,0 +1,906 @@
+{
+ "assinatura": {
+  "cabecalho": {
+   "cnpj": "11222333000181",
+   "conteudo_apos_9999": "ignorado (assinatura digital)",
+   "dt_fin": "31122026",
+   "dt_ini": "01012026",
+   "finalidade": "0",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "uf": "SP"
+  },
+  "cnpj": "11222333000181",
+  "codificacao": "latin-1",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 11,
+   "9990": 1,
+   "9999": 1,
+   "I001": 1,
+   "I010": 1,
+   "I050": 1,
+   "I990": 1
+  },
+  "data_final": "2026-12-31",
+  "data_inicial": "2026-01-01",
+  "finalidade": "original",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [],
+  "tamanho_bytes": 415,
+  "tipo": "ecd",
+  "total_linhas": 21,
+  "uf": "SP",
+  "versao_leiaute": "9.00"
+ },
+ "bom_utf8": {
+  "cabecalho": {
+   "bom": "utf-8",
+   "cnpj": "11222333000181",
+   "dt_fin": "31122026",
+   "dt_ini": "01122026",
+   "finalidade": "0",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "uf": "SP",
+   "versao": "019"
+  },
+  "cnpj": "11222333000181",
+  "codificacao": "utf-8",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0005": 1,
+   "0150": 1,
+   "0190": 1,
+   "0200": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 18,
+   "9990": 1,
+   "9999": 1,
+   "C001": 1,
+   "C100": 1,
+   "C990": 1,
+   "H001": 1,
+   "H005": 1,
+   "H010": 1,
+   "H990": 1
+  },
+  "data_final": "2026-12-31",
+  "data_inicial": "2026-12-01",
+  "finalidade": "original",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [],
+  "tamanho_bytes": 842,
+  "tipo": "efd_icms_ipi",
+  "total_linhas": 35,
+  "uf": "SP",
+  "versao_leiaute": "019"
+ },
+ "cnpj_alfa": {
+  "cabecalho": {
+   "cnpj": "12ABC34501DE35",
+   "dt_fin": "31122026",
+   "dt_ini": "01122026",
+   "finalidade": "0",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "uf": "SP",
+   "versao": "019"
+  },
+  "cnpj": "12ABC34501DE35",
+  "codificacao": "latin-1",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0005": 1,
+   "0150": 1,
+   "0190": 1,
+   "0200": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 18,
+   "9990": 1,
+   "9999": 1,
+   "C001": 1,
+   "C100": 1,
+   "C990": 1,
+   "H001": 1,
+   "H005": 1,
+   "H010": 1,
+   "H990": 1
+  },
+  "data_final": "2026-12-31",
+  "data_inicial": "2026-12-01",
+  "finalidade": "original",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [],
+  "tamanho_bytes": 837,
+  "tipo": "efd_icms_ipi",
+  "total_linhas": 35,
+  "uf": "SP",
+  "versao_leiaute": "019"
+ },
+ "cnpj_inv": {
+  "cabecalho": {
+   "cnpj": "11222333000182",
+   "dt_fin": "31122026",
+   "dt_ini": "01122026",
+   "finalidade": "0",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "uf": "SP",
+   "versao": "019"
+  },
+  "cnpj": null,
+  "codificacao": "latin-1",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0005": 1,
+   "0150": 1,
+   "0190": 1,
+   "0200": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 18,
+   "9990": 1,
+   "9999": 1,
+   "C001": 1,
+   "C100": 1,
+   "C990": 1,
+   "H001": 1,
+   "H005": 1,
+   "H010": 1,
+   "H990": 1
+  },
+  "data_final": "2026-12-31",
+  "data_inicial": "2026-12-01",
+  "finalidade": "original",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [
+   {
+    "codigo": "CNPJ_INVALIDO",
+    "linha": null,
+    "mensagem": "CNPJ 11222333000182 com dígito verificador inválido",
+    "severidade": "erro"
+   }
+  ],
+  "tamanho_bytes": 837,
+  "tipo": "efd_icms_ipi",
+  "total_linhas": 35,
+  "uf": "SP",
+  "versao_leiaute": "019"
+ },
+ "contrib": {
+  "cabecalho": {
+   "cnpj": "11222333000181",
+   "dt_fin": "31122026",
+   "dt_ini": "01122026",
+   "finalidade": "0",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "uf": "SP",
+   "versao": "006"
+  },
+  "cnpj": "11222333000181",
+  "codificacao": "latin-1",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0110": 1,
+   "0140": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 11,
+   "9990": 1,
+   "9999": 1,
+   "M001": 1,
+   "M990": 1
+  },
+  "data_final": "2026-12-31",
+  "data_inicial": "2026-12-01",
+  "finalidade": "original",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [],
+  "tamanho_bytes": 401,
+  "tipo": "efd_contribuicoes",
+  "total_linhas": 21,
+  "uf": "SP",
+  "versao_leiaute": "006"
+ },
+ "desconhecido": {
+  "cabecalho": {},
+  "cnpj": null,
+  "codificacao": "latin-1",
+  "contagem_registros": {},
+  "data_final": null,
+  "data_inicial": null,
+  "finalidade": null,
+  "nome": null,
+  "pendencias": [
+   {
+    "codigo": "SEM_0000",
+    "linha": 1,
+    "mensagem": "Registro 0000 não encontrado na primeira linha",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 1,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 2,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   }
+  ],
+  "tamanho_bytes": 27,
+  "tipo": "desconhecido",
+  "total_linhas": 2,
+  "uf": null,
+  "versao_leiaute": null
+ },
+ "ecd": {
+  "cabecalho": {
+   "cnpj": "11222333000181",
+   "dt_fin": "31122026",
+   "dt_ini": "01012026",
+   "finalidade": "0",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "uf": "SP"
+  },
+  "cnpj": "11222333000181",
+  "codificacao": "latin-1",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 11,
+   "9990": 1,
+   "9999": 1,
+   "I001": 1,
+   "I010": 1,
+   "I050": 1,
+   "I990": 1
+  },
+  "data_final": "2026-12-31",
+  "data_inicial": "2026-01-01",
+  "finalidade": "original",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [],
+  "tamanho_bytes": 392,
+  "tipo": "ecd",
+  "total_linhas": 21,
+  "uf": "SP",
+  "versao_leiaute": "9.00"
+ },
+ "ecf": {
+  "cabecalho": {
+   "cnpj": "11222333000181",
+   "dt_fin": "31122025",
+   "dt_ini": "01012025",
+   "finalidade": "S",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "versao": "0011"
+  },
+  "cnpj": "11222333000181",
+  "codificacao": "latin-1",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0010": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 8,
+   "9990": 1,
+   "9999": 1
+  },
+  "data_final": "2025-12-31",
+  "data_inicial": "2025-01-01",
+  "finalidade": "retificadora",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [],
+  "tamanho_bytes": 288,
+  "tipo": "ecf",
+  "total_linhas": 15,
+  "uf": null,
+  "versao_leiaute": "0011"
+ },
+ "icms": {
+  "cabecalho": {
+   "cnpj": "11222333000181",
+   "dt_fin": "31122026",
+   "dt_ini": "01122026",
+   "finalidade": "0",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "uf": "SP",
+   "versao": "019"
+  },
+  "cnpj": "11222333000181",
+  "codificacao": "latin-1",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0005": 1,
+   "0150": 1,
+   "0190": 1,
+   "0200": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 18,
+   "9990": 1,
+   "9999": 1,
+   "C001": 1,
+   "C100": 1,
+   "C990": 1,
+   "H001": 1,
+   "H005": 1,
+   "H010": 1,
+   "H990": 1
+  },
+  "data_final": "2026-12-31",
+  "data_inicial": "2026-12-01",
+  "finalidade": "original",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [],
+  "tamanho_bytes": 837,
+  "tipo": "efd_icms_ipi",
+  "total_linhas": 35,
+  "uf": "SP",
+  "versao_leiaute": "019"
+ },
+ "icms_ret": {
+  "cabecalho": {
+   "cnpj": "11222333000181",
+   "dt_fin": "31122026",
+   "dt_ini": "01122026",
+   "finalidade": "1",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "uf": "SP",
+   "versao": "019"
+  },
+  "cnpj": "11222333000181",
+  "codificacao": "latin-1",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0005": 1,
+   "0150": 1,
+   "0190": 1,
+   "0200": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 18,
+   "9990": 1,
+   "9999": 1,
+   "C001": 1,
+   "C100": 1,
+   "C990": 1,
+   "H001": 1,
+   "H005": 1,
+   "H010": 1,
+   "H990": 1
+  },
+  "data_final": "2026-12-31",
+  "data_inicial": "2026-12-01",
+  "finalidade": "retificadora",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [],
+  "tamanho_bytes": 837,
+  "tipo": "efd_icms_ipi",
+  "total_linhas": 35,
+  "uf": "SP",
+  "versao_leiaute": "019"
+ },
+ "lf_sem_cr": {
+  "cabecalho": {
+   "cnpj": "11222333000181",
+   "dt_fin": "31122025",
+   "dt_ini": "01012025",
+   "finalidade": "N",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "versao": "0011"
+  },
+  "cnpj": "11222333000181",
+  "codificacao": "latin-1",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0010": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 8,
+   "9990": 1,
+   "9999": 1
+  },
+  "data_final": "2025-12-31",
+  "data_inicial": "2025-01-01",
+  "finalidade": "original",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [],
+  "tamanho_bytes": 273,
+  "tipo": "ecf",
+  "total_linhas": 15,
+  "uf": null,
+  "versao_leiaute": "0011"
+ },
+ "linha_removida": {
+  "cabecalho": {
+   "cnpj": "11222333000181",
+   "dt_fin": "31122026",
+   "dt_ini": "01122026",
+   "finalidade": "0",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "uf": "SP",
+   "versao": "019"
+  },
+  "cnpj": "11222333000181",
+  "codificacao": "latin-1",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0005": 1,
+   "0150": 1,
+   "0190": 1,
+   "0200": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 18,
+   "9990": 1,
+   "9999": 1,
+   "C001": 1,
+   "C990": 1,
+   "H001": 1,
+   "H005": 1,
+   "H010": 1,
+   "H990": 1
+  },
+  "data_final": "2026-12-31",
+  "data_inicial": "2026-12-01",
+  "finalidade": "original",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [
+   {
+    "codigo": "9999_DIVERGENTE",
+    "linha": 34,
+    "mensagem": "9999 declara 35 linhas; arquivo tem 34",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "9900_DIVERGENTE",
+    "linha": null,
+    "mensagem": "Registro C100: 9900 declara 1, arquivo tem 0",
+    "severidade": "erro"
+   }
+  ],
+  "tamanho_bytes": 742,
+  "tipo": "efd_icms_ipi",
+  "total_linhas": 34,
+  "uf": "SP",
+  "versao_leiaute": "019"
+ },
+ "muitas_fora": {
+  "cabecalho": {},
+  "cnpj": null,
+  "codificacao": "utf-8",
+  "contagem_registros": {},
+  "data_final": null,
+  "data_inicial": null,
+  "finalidade": null,
+  "nome": null,
+  "pendencias": [
+   {
+    "codigo": "SEM_0000",
+    "linha": 1,
+    "mensagem": "Registro 0000 não encontrado na primeira linha",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 1,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 2,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 3,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 4,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 5,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 6,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 7,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 8,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 9,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 10,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 11,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 12,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 13,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 14,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 15,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 16,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 17,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 18,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 19,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 20,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 21,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 22,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 23,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 24,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 25,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 26,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 27,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 28,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 29,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 30,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 31,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 32,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 33,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 34,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 35,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 36,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 37,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 38,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 39,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 40,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 41,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 42,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 43,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 44,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 45,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 46,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 47,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 48,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 49,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO",
+    "linha": 50,
+    "mensagem": "Linha não inicia com '|'",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "LINHA_FORA_PADRAO_TOTAL",
+    "linha": null,
+    "mensagem": "80 linhas não iniciam com '|' (listadas as primeiras)",
+    "severidade": "erro"
+   }
+  ],
+  "tamanho_bytes": 400,
+  "tipo": "desconhecido",
+  "total_linhas": 80,
+  "uf": null,
+  "versao_leiaute": null
+ },
+ "sem_quebra_final": {
+  "cabecalho": {
+   "cnpj": "11222333000181",
+   "dt_fin": "31122026",
+   "dt_ini": "01122026",
+   "finalidade": "0",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "uf": "SP",
+   "versao": "006"
+  },
+  "cnpj": "11222333000181",
+  "codificacao": "latin-1",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0110": 1,
+   "0140": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 11,
+   "9990": 1,
+   "9999": 1,
+   "M001": 1,
+   "M990": 1
+  },
+  "data_final": "2026-12-31",
+  "data_inicial": "2026-12-01",
+  "finalidade": "original",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [],
+  "tamanho_bytes": 399,
+  "tipo": "efd_contribuicoes",
+  "total_linhas": 21,
+  "uf": "SP",
+  "versao_leiaute": "006"
+ },
+ "truncado": {
+  "cabecalho": {
+   "cnpj": "11222333000181",
+   "dt_fin": "31122026",
+   "dt_ini": "01122026",
+   "finalidade": "0",
+   "nome": "EMPRESA FICTÍCIA LTDA",
+   "uf": "SP",
+   "versao": "019"
+  },
+  "cnpj": "11222333000181",
+  "codificacao": "latin-1",
+  "contagem_registros": {
+   "0000": 1,
+   "0001": 1,
+   "0005": 1,
+   "0150": 1,
+   "0190": 1,
+   "0200": 1,
+   "0990": 1,
+   "9001": 1,
+   "9900": 18,
+   "9990": 1,
+   "C001": 1,
+   "C100": 1,
+   "C990": 1,
+   "H001": 1,
+   "H005": 1,
+   "H010": 1,
+   "H990": 1
+  },
+  "data_final": "2026-12-31",
+  "data_inicial": "2026-12-01",
+  "finalidade": "original",
+  "nome": "EMPRESA FICTÍCIA LTDA",
+  "pendencias": [
+   {
+    "codigo": "SEM_9999",
+    "linha": null,
+    "mensagem": "Registro 9999 ausente: arquivo possivelmente truncado",
+    "severidade": "erro"
+   },
+   {
+    "codigo": "9900_DIVERGENTE",
+    "linha": null,
+    "mensagem": "Registro 9999: 9900 declara 1, arquivo tem 0",
+    "severidade": "erro"
+   }
+  ],
+  "tamanho_bytes": 828,
+  "tipo": "efd_icms_ipi",
+  "total_linhas": 34,
+  "uf": "SP",
+  "versao_leiaute": "019"
+ }
+}
